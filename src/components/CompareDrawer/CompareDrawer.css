@@ -1,0 +1,184 @@
+/* ============================================================
+   Compare Drawer — Floating Selection Tray
+   ============================================================ */
+
+.compare-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background: rgba(18, 18, 18, 0.97);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(181, 138, 85, 0.3);
+  padding: 1rem 0;
+  animation: drawerSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.35);
+}
+
+@keyframes drawerSlideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+.compare-drawer-inner {
+  min-height: 60px;
+}
+
+/* Label */
+.compare-drawer-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compare-drawer-count {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.compare-drawer-text {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.55);
+  font-weight: 600;
+}
+
+/* Slots */
+.compare-slots {
+  display: flex;
+  gap: 8px;
+}
+
+.compare-slot {
+  width: 64px;
+  height: 52px;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(181, 138, 85, 0.3);
+  flex-shrink: 0;
+  transition: border-color 0.3s;
+}
+
+.compare-slot--filled {
+  border-color: var(--color-accent);
+}
+
+.compare-slot--empty {
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compare-slot-placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+.compare-slot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-slot-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%);
+}
+
+.compare-slot-name {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  right: 5px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compare-slot-remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  border: none;
+  font-size: 0.85rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 2;
+  padding: 0;
+}
+
+.compare-slot-remove:hover {
+  background: #c0392b;
+}
+
+/* Hint */
+.compare-hint {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+}
+
+/* Clear Button */
+.btn-compare-clear {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-compare-clear:hover {
+  border-color: rgba(181, 138, 85, 0.5);
+  color: var(--color-accent);
+}
+
+/* Compare Now Button */
+.btn-compare-now {
+  padding: 0.6rem 1.4rem !important;
+  font-size: 0.82rem !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-compare-now--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .compare-slots {
+    display: none;
+  }
+  .compare-hint {
+    display: none;
+  }
+}

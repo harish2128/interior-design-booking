@@ -1,0 +1,114 @@
+/* ============================================================
+   Materials Overview Page
+   ============================================================ */
+
+.materials-hero {
+  padding: 3.5rem 0 3rem;
+}
+
+/* Stats */
+.stat-big-num {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-big-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Category Card */
+.mat-cat-card {
+  background: var(--bg-primary);
+  border: 1px solid rgba(181, 138, 85, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mat-cat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  border-color: rgba(181, 138, 85, 0.25);
+}
+
+/* Image */
+.mat-cat-image-wrap {
+  height: 220px;
+  position: relative;
+}
+
+.mat-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mat-cat-card:hover .mat-cat-img {
+  transform: scale(1.07);
+}
+
+.mat-cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18,18,18,0.5) 0%, transparent 60%);
+}
+
+.mat-cat-icon-float {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cat-accent, var(--color-accent));
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: var(--transition-smooth);
+}
+
+.mat-cat-card:hover .mat-cat-icon-float {
+  background: var(--cat-accent, var(--color-accent));
+  color: #fff;
+}
+
+/* Body */
+.mat-cat-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--cat-bg, rgba(181, 138, 85, 0.04));
+}
+
+.mat-cat-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: rgba(181, 138, 85, 0.12);
+  color: var(--color-accent);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.mat-cat-desc {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  flex: 1;
+}

@@ -1,0 +1,33 @@
+/* Authentication and Form styling */
+
+.auth-page {
+  min-height: 85vh;
+  background-color: var(--bg-primary);
+}
+
+.auth-form input.form-control {
+  border-radius: 4px;
+  border-color: rgba(181, 138, 85, 0.2);
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.auth-form input.form-control:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(181, 138, 85, 0.15);
+  background-color: #fff;
+}
+
+.auth-form label {
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.decoration-none {
+  text-decoration: none;
+}
+
+.decoration-none:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,83 @@
+/* Company Profile Styles */
+
+.company-profile-page {
+  background-color: var(--bg-primary);
+  min-height: 80vh;
+}
+
+.profile-breadcrumb-bar {
+  background-color: var(--bg-secondary);
+}
+
+.profile-main-img {
+  max-height: 450px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.profile-image-wrap {
+  border-color: rgba(181, 138, 85, 0.12) !important;
+}
+
+.profile-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(181, 138, 85, 0.95);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.spec-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(181, 138, 85, 0.12);
+  transition: all 0.3s ease;
+}
+
+.spec-card:hover {
+  border-color: var(--color-accent);
+  background-color: #fff;
+  transform: translateY(-2px);
+}
+
+.spec-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.spec-value {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.feature-bullet {
+  color: var(--color-accent);
+}
+
+.material-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  padding: 6px 12px;
+  border-radius: 50px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.mat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  margin-right: 8px;
+}

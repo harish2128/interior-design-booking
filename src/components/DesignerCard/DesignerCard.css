@@ -1,0 +1,126 @@
+/* ============================================================
+   Designer Card — Luxury Redesign
+   ============================================================ */
+
+.designer-card {
+  border: 1px solid rgba(181, 138, 85, 0.1);
+}
+
+/* Image */
+.designer-img-container {
+  height: 200px;
+  background: var(--bg-secondary);
+}
+
+.designer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.designer-card:hover .designer-img {
+  transform: scale(1.06);
+}
+
+.designer-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18,18,18,0.4) 0%, transparent 55%);
+}
+
+/* City badge */
+.designer-city-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(6px);
+  color: var(--text-main);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(181, 138, 85, 0.2);
+}
+
+/* Body */
+.designer-body {
+  padding: 1.25rem !important;
+}
+
+/* Stars */
+.stars-wrapper .star-filled {
+  color: var(--color-accent);
+  font-size: 0.88rem;
+}
+
+.stars-wrapper .star-empty {
+  color: #d5cec5;
+  font-size: 0.88rem;
+}
+
+.rating-val {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.rating-reviews {
+  font-size: 0.72rem;
+}
+
+/* Style Tags */
+.designer-style-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(181, 138, 85, 0.08);
+  color: var(--text-muted);
+}
+
+/* Bio */
+.designer-bio {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Stats */
+.designer-stats {
+  border-color: rgba(181, 138, 85, 0.08) !important;
+}
+
+.stat-label {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 0.82rem;
+  font-family: var(--font-heading);
+}
+
+/* Studio Link */
+.designer-studio-affil {
+  font-size: 0.8rem;
+}
+
+.designer-studio-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: var(--transition-fast);
+}
+
+.designer-studio-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}

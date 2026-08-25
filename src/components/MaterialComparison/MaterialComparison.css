@@ -1,0 +1,197 @@
+/* Material Comparison Section */
+
+.mat-comparison {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.mat-compare-count {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.btn-compare-clear-mat {
+  background: none;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.btn-compare-clear-mat:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.mat-compare-hint {
+  display: flex;
+  align-items: center;
+  background: rgba(181, 138, 85, 0.06);
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  border-radius: 7px;
+  padding: 0.75rem 1rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+/* Table */
+.mat-compare-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(181, 138, 85, 0.12);
+  background: #fff;
+}
+
+.mat-compare-table {
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+.mat-compare-th {
+  padding: 0;
+  border-bottom: 2px solid rgba(181, 138, 85, 0.1);
+  background: var(--bg-secondary);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+
+.mat-compare-th--label {
+  width: 140px;
+  min-width: 120px;
+  padding: 1rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.mat-compare-th--material {
+  min-width: 180px;
+  border-left: 1px solid rgba(181, 138, 85, 0.1);
+}
+
+.mat-compare-material-head {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.mat-compare-thumb {
+  width: 70px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(181, 138, 85, 0.15);
+}
+
+.mat-compare-mat-name {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.mat-compare-remove {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: none;
+  border: 1px solid rgba(181, 138, 85, 0.2);
+  color: var(--text-muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.mat-compare-remove:hover { background: #c0392b; border-color: #c0392b; color: #fff; }
+
+.mat-compare-row:nth-child(even) {
+  background: rgba(181, 138, 85, 0.02);
+}
+
+.mat-compare-td {
+  padding: 0.9rem 1rem;
+  vertical-align: top;
+  border-top: 1px solid rgba(181, 138, 85, 0.07);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mat-compare-td--label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  background: rgba(181, 138, 85, 0.03);
+  white-space: nowrap;
+}
+
+.mat-compare-val {
+  font-size: 0.82rem;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.mat-level-chip {
+  display: inline-block;
+  background: var(--color-accent-light);
+  color: var(--color-accent-hover);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.mat-compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mat-compare-list li {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.mat-compare-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.mat-compare-list--pro li::before { content: '✓'; color: #2d8a4e; }
+.mat-compare-list--con li::before { content: '✗'; color: #c0392b; }

@@ -1,0 +1,107 @@
+/* Material Category Page */
+
+.mat-category-page {}
+
+/* Hero */
+.mat-cat-hero {
+  padding: 3.5rem 0;
+  background: var(--cat-bg, rgba(181, 138, 85, 0.04));
+}
+
+.mat-cat-hero-img-wrap {
+  height: 320px;
+  border: 1px solid rgba(181, 138, 85, 0.12);
+}
+
+.mat-cat-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Compare Banner */
+.mat-compare-banner {
+  background: rgba(181, 138, 85, 0.06);
+}
+
+.mat-compare-banner-text {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.mat-compare-banner-text strong {
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+}
+
+.mat-compare-banner-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.btn-jump-compare {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: var(--font-heading);
+}
+
+.btn-jump-compare:hover { background: var(--color-accent-hover); }
+
+/* Filter Toggle (mobile) */
+.btn-mat-filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(181, 138, 85, 0.18);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-mat-filter-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+/* Compare Tip Banner */
+.mat-compare-tip {
+  display: flex;
+  align-items: flex-start;
+  background: rgba(181, 138, 85, 0.05);
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Zero State */
+.mat-zero-state { padding: 4rem 0; }
+
+.zero-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mat-cat-hero-img-wrap { height: 220px; }
+}

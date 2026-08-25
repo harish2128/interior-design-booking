@@ -1,0 +1,136 @@
+/* Custom Sticky Navbar Styles */
+.custom-navbar {
+  background-color: transparent;
+  transition: var(--transition-smooth);
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(0px);
+}
+
+/* Scrolled style */
+.navbar-scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-subtle);
+  border-bottom: 1px solid rgba(181, 138, 85, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+/* Brand logo styling */
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  transition: var(--transition-fast);
+}
+
+.logo-text-main {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.logo-text-sub {
+  color: var(--text-main);
+  font-weight: 300;
+}
+
+.logo-icon {
+  transition: var(--transition-smooth);
+}
+
+.navbar-brand:hover .logo-icon {
+  transform: translateY(-1.5px) scale(1.05);
+}
+
+/* Navigation Links */
+.custom-navbar .nav-link {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  padding: 0.5rem 1.25rem !important;
+  position: relative;
+  transition: var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+
+.custom-navbar .nav-link:hover {
+  color: var(--color-accent) !important;
+}
+
+/* Active Link Underline Effect */
+.custom-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transition: var(--transition-smooth);
+  transform-origin: bottom right;
+}
+
+.custom-navbar .nav-link:hover::after,
+.custom-navbar .active-link::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.custom-navbar .active-link {
+  color: var(--color-accent) !important;
+}
+
+/* Navbar button override */
+.btn-navbar {
+  font-size: 0.85rem;
+  padding: 0.6rem 1.5rem;
+}
+
+/* Custom Hamburger Icon Animation */
+.navbar-toggler {
+  padding: 0.25rem 0.75rem;
+  outline: none;
+  background: transparent;
+}
+
+.toggler-icon {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--text-main);
+  margin: 5px 0;
+  transition: var(--transition-smooth);
+}
+
+.navbar-toggler.open .top-bar {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar-toggler.open .middle-bar {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar-toggler.open .bottom-bar {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive Overrides */
+@media (max-width: 991.98px) {
+  .custom-navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid rgba(181, 138, 85, 0.08);
+  }
+  
+  .navbar-collapse {
+    background-color: #ffffff;
+    padding: 1.5rem 0 1rem 0;
+  }
+  
+  .custom-navbar .nav-link {
+    padding: 0.75rem 0 !important;
+  }
+  
+  .custom-navbar .nav-link::after {
+    display: none;
+  }
+}

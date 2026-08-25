@@ -1,0 +1,292 @@
+/* ============================================================
+   Companies & Designers Page
+   ============================================================ */
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.companies-hero {
+  padding: 3.5rem 0 0;
+}
+
+/* ── Journey Steps ────────────────────────────────────────── */
+.journey-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.journey-steps::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(181, 138, 85, 0.2);
+  background: #fff;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.step-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.journey-step--done .step-num {
+  background: #2d8a4e;
+  border-color: #2d8a4e;
+  color: #fff;
+}
+
+.journey-step--done .step-name {
+  color: #2d8a4e;
+}
+
+.journey-step--current .step-num {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(181, 138, 85, 0.18);
+}
+
+.journey-step--current .step-name {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.journey-connector {
+  flex: 1;
+  height: 2px;
+  background: rgba(181, 138, 85, 0.12);
+  min-width: 24px;
+  max-width: 56px;
+  margin-bottom: 19px; /* align to center of step-num */
+  transition: background 0.3s;
+}
+
+.journey-connector--done {
+  background: rgba(45, 138, 78, 0.4);
+}
+
+/* ── Stats Bar ────────────────────────────────────────────── */
+.stat-big-num {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-big-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── View Switcher Tabs ────────────────────────────────────── */
+.view-switcher {
+  border-top: 1px solid rgba(181, 138, 85, 0.1);
+  padding-top: 1.5rem;
+}
+
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0.6rem 0;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.view-tab:hover {
+  color: var(--text-main);
+}
+
+.view-tab--active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.view-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 20px;
+  background: rgba(181, 138, 85, 0.12);
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 8px;
+  padding: 0 6px;
+  transition: var(--transition-smooth);
+}
+
+.view-tab--active .view-tab-count {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ── Mobile Filter Toggle ─────────────────────────────────── */
+.btn-filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(181, 138, 85, 0.18);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-filter-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-toggle-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Active Chips ─────────────────────────────────────────── */
+.chips-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-accent-light);
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  color: var(--color-accent-hover);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.active-chip:hover {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+
+.chip-remove {
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.btn-clear-chips {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-body);
+  transition: color 0.2s;
+}
+
+.btn-clear-chips:hover {
+  color: var(--text-main);
+}
+
+/* ── Compare Hint Banner ───────────────────────────────────── */
+.compare-hint-banner {
+  display: flex;
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(181, 138, 85, 0.07) 0%, rgba(181, 138, 85, 0.03) 100%);
+  border: 1px solid rgba(181, 138, 85, 0.18);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.compare-hint-banner strong {
+  color: var(--text-main);
+}
+
+.compare-hint-banner em {
+  font-style: normal;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.compare-hint-count {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+/* ── Zero State ───────────────────────────────────────────── */
+.companies-zero-state {
+  padding: 5rem 0;
+}
+
+.zero-state-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--color-accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}

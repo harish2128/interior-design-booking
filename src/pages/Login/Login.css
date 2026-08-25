@@ -1,0 +1,5 @@
+/* Login Page Specific Styles */
+.auth-page {
+  min-height: 85vh;
+  background-color: var(--bg-primary);
+}

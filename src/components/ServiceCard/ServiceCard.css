@@ -1,0 +1,58 @@
+/* Service Card Luxury Styling */
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 240px; /* Consistent height across all cards */
+  background-color: var(--bg-secondary);
+}
+
+.service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover effects */
+.service-card:hover .service-img {
+  transform: scale(1.06);
+}
+
+.service-body {
+  padding: 1.75rem !important;
+}
+
+.service-card .card-text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Explore link design */
+.btn-service-explore {
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: fit-content;
+}
+
+.explore-arrow {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-service-explore:hover {
+  color: var(--color-accent-hover);
+}
+
+.service-card:hover .explore-arrow {
+  transform: translateX(6px);
+}

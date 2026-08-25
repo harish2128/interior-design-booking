@@ -1,0 +1,119 @@
+.about-page {
+  background-color: var(--bg-warm);
+  color: var(--text-main);
+}
+
+/* About Hero */
+.about-hero {
+  padding: 80px 0;
+  border-bottom: 1px solid rgba(181, 138, 85, 0.15);
+}
+
+.about-hero-img-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(181, 138, 85, 0.2);
+}
+
+.about-hero-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Section styling */
+.about-section {
+  padding: 80px 0;
+}
+
+.about-section-border {
+  border-bottom: 1px solid rgba(181, 138, 85, 0.1);
+}
+
+.about-subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.about-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Mission Cards */
+.mission-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 35px;
+  border-radius: 8px;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.mission-number {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Why InteriorSpace list */
+.why-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.why-feature-item:hover {
+  border-color: rgba(181, 138, 85, 0.3);
+  box-shadow: var(--shadow-sm);
+}
+
+.why-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(181, 138, 85, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* About CTA */
+.about-cta-section {
+  background-color: var(--bg-luxury-dark);
+  color: #fff;
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-cta-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(181, 138, 85, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}

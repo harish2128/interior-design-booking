@@ -1,0 +1,232 @@
+/* Booking Form Styles */
+
+.booking-page {
+  min-height: 85vh;
+  background-color: var(--bg-primary);
+}
+
+/* Step Progress Indicator */
+.step-progress-wrapper {
+  margin: 1.5rem 0;
+}
+
+.step-progress-line {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  z-index: 1;
+  transition: width 0.4s ease;
+}
+
+.step-progress-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(181, 138, 85, 0.15);
+  z-index: 0;
+}
+
+.step-dot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+  width: 80px;
+}
+
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid rgba(181, 138, 85, 0.25);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.step-dot-container.active .step-dot {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.step-dot-container.current .step-dot {
+  background-color: #fff;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(181, 138, 85, 0.2);
+}
+
+.step-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.step-dot-container.active .step-label {
+  color: var(--text-main);
+}
+
+/* Booking Cards Selection (Step 1) */
+.booking-selection-card {
+  background: #fff;
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-selection-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(181, 138, 85, 0.08);
+}
+
+.booking-selection-card.selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(181, 138, 85, 0.15);
+  background-color: rgba(181, 138, 85, 0.02);
+}
+
+.img-cover-sm {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.card-cover-wrap {
+  position-relative: true;
+}
+
+.card-verified-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.star-rating {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.pricing-tag {
+  color: var(--text-main);
+}
+
+/* Design Space Selection (Step 2) */
+.booking-design-space-card {
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  border-radius: 6px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fff;
+  height: 100%;
+}
+
+.booking-design-space-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 24px rgba(181, 138, 85, 0.08);
+}
+
+.booking-design-space-card.selected {
+  border-color: var(--color-accent);
+  background-color: rgba(181, 138, 85, 0.03);
+  box-shadow: 0 8px 24px rgba(181, 138, 85, 0.12);
+}
+
+.icon-emoji {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Materials Selection (Step 3) */
+.btn-material-select {
+  background-color: #fff;
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  padding: 10px 14px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.btn-material-select:hover {
+  border-color: var(--color-accent);
+  background-color: rgba(181, 138, 85, 0.02);
+}
+
+.btn-material-select.active {
+  border-color: var(--color-accent);
+  background-color: rgba(181, 138, 85, 0.06);
+}
+
+.indicator-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(181, 138, 85, 0.2);
+  margin-right: 10px;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.btn-material-select.active .indicator-bullet {
+  background-color: var(--color-accent);
+}
+
+/* Time slots selection (Step 5) */
+.btn-time-slot {
+  background-color: #fff;
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.btn-time-slot:hover {
+  border-color: var(--color-accent);
+  background-color: rgba(181, 138, 85, 0.02);
+}
+
+.btn-time-slot.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Validation animations */
+.booking-step-fade {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,151 @@
+/* DesignFilters Component Styling */
+
+.design-filters-container {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(213, 206, 197, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Category Filter Pills */
+.category-pills-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.btn-filter-pill {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid #e5dfd5;
+  border-radius: 30px;
+  padding: 0.55rem 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-filter-pill:hover {
+  color: var(--text-main);
+  background-color: #f1ebd8;
+  border-color: var(--color-accent);
+}
+
+.btn-filter-pill.active {
+  background-color: var(--text-main);
+  color: #ffffff;
+  border-color: var(--text-main);
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.15);
+}
+
+/* Search Input Styling */
+.search-input-group {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #d5cec5;
+  transition: all 0.25s ease;
+  background-color: #ffffff;
+}
+
+.search-input-group:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(181, 138, 85, 0.15);
+}
+
+.search-icon-addon {
+  background: transparent;
+  border: none;
+  color: #8c867c;
+  padding-left: 1rem;
+  padding-right: 0.5rem;
+}
+
+.search-input {
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  padding: 0.65rem 0.5rem;
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: #9c9589;
+  font-size: 0.9rem;
+}
+
+.btn-clear-search {
+  border: none;
+  background: transparent;
+  color: #8c867c;
+  font-size: 1.25rem;
+  padding: 0 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-clear-search:hover {
+  color: var(--text-main);
+}
+
+/* Active Filters Bar */
+.active-filters-bar {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.bg-luxury-tag {
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
+  border: 1px solid #dcd5c9;
+  font-weight: 400;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-tag-remove {
+  border: none;
+  background: transparent;
+  color: #7d7871;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+  margin-left: 0.25rem;
+}
+
+.btn-tag-remove:hover {
+  color: #d33838;
+}
+
+.btn-clear-all {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.btn-clear-all:hover {
+  color: var(--color-accent-hover);
+}
+
+@media (max-width: 768px) {
+  .design-filters-container {
+    padding: 1.15rem;
+  }
+  
+  .btn-filter-pill {
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+  }
+}

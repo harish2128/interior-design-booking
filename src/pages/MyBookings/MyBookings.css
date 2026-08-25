@@ -1,0 +1,18 @@
+/* Bookings Dashboard Styles */
+
+.bookings-dashboard-page {
+  min-height: 80vh;
+  background-color: var(--bg-primary);
+}
+
+.bg-success-light {
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.text-success {
+  color: #28a745 !important;
+}
+
+.card-luxury {
+  border-color: rgba(181, 138, 85, 0.12) !important;
+}

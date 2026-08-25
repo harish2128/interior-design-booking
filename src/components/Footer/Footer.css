@@ -1,0 +1,72 @@
+/* Footer Dark Luxury Styles */
+.footer-luxury {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.footer-logo {
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+}
+
+.footer-desc {
+  line-height: 1.7;
+}
+
+.text-muted-light {
+  color: #a09e9a; /* Custom light grey for dark background readability */
+  font-size: 0.9rem;
+}
+
+.footer-title {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a,
+.footer-legal-links a {
+  color: #a09e9a;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-legal-links a:hover {
+  color: var(--color-accent);
+  padding-left: 4px; /* Subtle slide-right on hover */
+}
+
+/* Legal Links specifically */
+.footer-legal-links a:hover {
+  padding-left: 0; /* Keep static */
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.copyright-text {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .footer-luxury {
+    text-align: center;
+  }
+  
+  .footer-links a:hover {
+    padding-left: 0; /* Disable slide on mobile center */
+  }
+  
+  .ps-lg-5 {
+    padding-left: 0 !important;
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { registerUser, checkEmailExists } from '../../services/api';
 import './Register.css';
 
 function Register() {
@@ -66,44 +67,52 @@ function Register() {
 
     if (!validate()) return;
 
-    try {
-      const existingUsersRaw = localStorage.getItem('interiorspace_users');
-      const users = existingUsersRaw ? JSON.parse(existingUsersRaw) : [];
+    // Check if email already exists
+    checkEmailExists(formData.email.trim())
+      .then((existingUsers) => {
+        if (existingUsers && existingUsers.length > 0) {
+          setGeneralError('An account with this email already exists.');
+          return;
+        }
 
-      // Check if email already exists
-      const emailExists = users.some(
-        (u) => u.email.toLowerCase() === formData.email.trim().toLowerCase()
-      );
+        const newUser = {
+          name: formData.fullName.trim(),
+          fullName: formData.fullName.trim(), // keep both for backward compatibility
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          password: formData.password,
+          role: 'user',
+          createdAt: new Date().toISOString(),
+        };
 
-      if (emailExists) {
-        setGeneralError('An account with this email address already exists.');
-        return;
-      }
+        return registerUser(newUser);
+      })
+      .then((savedUser) => {
+        if (!savedUser) return; // Duplicate email was hit
 
-      const newUser = {
-        fullName: formData.fullName.trim(),
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        password: formData.password, // Frontend academic demo storage
-        createdAt: new Date().toISOString(),
-      };
+        // Save backup users list in localStorage too
+        try {
+          const existingRaw = localStorage.getItem('interiorspace_users');
+          const localUsers = existingRaw ? JSON.parse(existingRaw) : [];
+          localUsers.push(savedUser);
+          localStorage.setItem('interiorspace_users', JSON.stringify(localUsers));
+        } catch (e) {
+          console.error('Error saving local users backup:', e);
+        }
 
-      // Save user record
-      users.push(newUser);
-      localStorage.setItem('interiorspace_users', JSON.stringify(users));
+        // Log the user in
+        localStorage.setItem('interiorspace_current_user', JSON.stringify(savedUser));
 
-      // Log the user in
-      localStorage.setItem('interiorspace_current_user', JSON.stringify(newUser));
+        // Notify other parts of the application (e.g. Navbar)
+        window.dispatchEvent(new Event('auth_change'));
 
-      // Notify other parts of the application (e.g. Navbar)
-      window.dispatchEvent(new Event('auth_change'));
-
-      // Redirect to profile
-      navigate('/profile');
-    } catch (err) {
-      console.error('Registration failed:', err);
-      setGeneralError('Registration failed. Please try again.');
-    }
+        // Redirect to profile
+        navigate('/profile');
+      })
+      .catch((err) => {
+        console.error('Registration failed:', err);
+        setGeneralError('Something went wrong. Please try again.');
+      });
   };
 
   return (

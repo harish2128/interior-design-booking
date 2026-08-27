@@ -1,16 +1,40 @@
-import { useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import DesignCard from '../../components/DesignCard/DesignCard';
 import DesignFilters from '../../components/DesignFilters/DesignFilters';
-import { designsData, categories } from '../../data/designs';
+import { categories } from '../../data/designs';
+import { getDesigns } from '../../services/api';
 import './Designs.css';
 
 function Designs() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [designs, setDesigns] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   
   const categoryParam = searchParams.get('category') || 'All';
   const selectedCategory = categories.includes(categoryParam) ? categoryParam : 'All';
   const searchQuery = searchParams.get('search') || '';
+
+  useEffect(() => {
+    let isMounted = true;
+    getDesigns()
+      .then((data) => {
+        if (isMounted) {
+          setDesigns(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load designs. Please try again.');
+          setLoading(false);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Update URL search parameters when filters change (without reload)
   const handleCategoryChange = (category) => {
@@ -41,7 +65,7 @@ function Designs() {
   const filteredDesigns = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return designsData.filter((design) => {
+    return designs.filter((design) => {
       // Category check
       const matchesCategory =
         selectedCategory === 'All' ||
@@ -59,7 +83,7 @@ function Designs() {
 
       return titleMatch || categoryMatch || styleMatch || designerMatch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, designs]);
 
   return (
     <div className="designs-page">
@@ -98,7 +122,19 @@ function Designs() {
           />
 
           {/* Design Grid */}
-          {filteredDesigns.length > 0 ? (
+          {loading ? (
+            <div className="text-center py-5">
+              <div className="spinner-border text-accent mb-3" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="text-muted">Loading designs...</p>
+            </div>
+          ) : error ? (
+            <div className="alert alert-danger text-center py-4" role="alert">
+              <h4 className="alert-heading text-serif fw-bold mb-2">Unavailable</h4>
+              <p className="mb-0">{error}</p>
+            </div>
+          ) : filteredDesigns.length > 0 ? (
             <div className="row g-4 design-cards-grid">
               {filteredDesigns.map((design) => (
                 <div key={design.id} className="col-12 col-md-6 col-lg-4 d-flex">

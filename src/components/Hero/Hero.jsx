@@ -4,11 +4,29 @@ import './Hero.css';
 
 function Hero() {
   return (
-    <header className="hero-section position-relative bg-warm">
-      <div className="container">
+    <header 
+      className="hero-section position-relative overflow-hidden"
+      style={{ backgroundImage: `url(${heroImg})` }}
+    >
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="hero-video"
+        poster={heroImg}
+      >
+        <source src="/videos/home-interior-bg.mp4" type="video/mp4" />
+      </video>
+
+      {/* Dark Overlay */}
+      <div className="hero-overlay"></div>
+
+      <div className="container hero-content-wrapper">
         <div className="row align-items-center g-5 py-3">
           {/* Left Column Content */}
-          <div className="col-lg-6 hero-text-area text-center text-lg-start">
+          <div className="col-lg-8 col-xl-7 hero-text-area text-center text-lg-start">
             <span className="hero-label text-uppercase text-accent letter-spacing-widest fw-semibold d-block mb-3">
               Design Your Dream Space
             </span>
@@ -34,26 +52,6 @@ function Hero() {
               <span className="trust-indicator text-muted-small text-uppercase">
                 Trusted Designers &bull; Verified Companies &bull; Easy Booking
               </span>
-            </div>
-          </div>
-          
-          {/* Right Column Visuals */}
-          <div className="col-lg-6 hero-visual-area">
-            <div className="hero-image-container position-relative mx-auto ms-lg-auto">
-              <img 
-                src={heroImg} 
-                alt="Luxury Modern Living Room Interior" 
-                className="img-fluid rounded hero-image shadow-floating" 
-                loading="eager"
-              />
-              
-              {/* Floating Badge (500+ Spaces Designed) */}
-              <div className="hero-floating-badge shadow-floating d-flex flex-column align-items-start p-3">
-                <span className="badge-number text-accent fw-bold display-6">500+</span>
-                <span className="badge-text text-uppercase fw-semibold text-main letter-spacing-wide">
-                  Beautiful Spaces Designed
-                </span>
-              </div>
             </div>
           </div>
         </div>

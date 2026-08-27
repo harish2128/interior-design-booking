@@ -1,22 +1,69 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { getMaterialById, CATEGORIES } from '../../data/materials';
+import { CATEGORIES } from '../../data/materials';
+import { getMaterial } from '../../services/api';
 import { useMaterialPreferences } from '../../hooks/useMaterialPreferences';
 import './MaterialDetails.css';
 
 function MaterialDetails() {
   const { category, id } = useParams();
   const navigate = useNavigate();
-  const material = getMaterialById(id);
+
+  const [material, setMaterial] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [prevId, setPrevId] = useState(id);
+
   const { isSelected, selectMaterial, removeMaterial } = useMaterialPreferences();
   const [imgError, setImgError] = useState(false);
 
-  if (!material || material.category !== category) {
+  if (id !== prevId) {
+    setPrevId(id);
+    setLoading(true);
+    setError(null);
+    setMaterial(null);
+    setImgError(false);
+  }
+
+  useEffect(() => {
+    let isMounted = true;
+    getMaterial(id)
+      .then((data) => {
+        if (isMounted) {
+          setMaterial(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load material details.');
+          setLoading(false);
+        }
+      });
+    return () => { isMounted = false; };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '60vh' }}>
+        <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
+          <div className="spinner-border text-accent mb-3" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="text-muted">Loading material details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !material || material.category !== category) {
     return (
       <div className="bg-warm d-flex align-items-center justify-content-center" style={{ minHeight: '60vh' }}>
         <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
           <h1 className="h2 text-serif fw-bold text-main mb-3">Material Not Found</h1>
-          <p className="text-muted mb-4">The material you&apos;re looking for doesn&apos;t exist in this category.</p>
+          <p className="text-muted mb-4">
+            {error || "The material you're looking for doesn't exist in this category."}
+          </p>
           <Link to="/materials" className="btn btn-luxury">Back to Materials</Link>
         </div>
       </div>

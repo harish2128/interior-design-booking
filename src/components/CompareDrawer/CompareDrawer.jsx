@@ -3,12 +3,13 @@ import PropTypes from 'prop-types';
 import { companiesList } from '../../data/companiesData';
 import './CompareDrawer.css';
 
-function CompareDrawer({ compareIds, onRemove, onClear }) {
+function CompareDrawer({ compareIds, onRemove, onClear, companies = [] }) {
   const navigate = useNavigate();
 
   if (compareIds.length === 0) return null;
 
-  const selectedCompanies = compareIds.map((cid) => companiesList.find((c) => c.id === cid)).filter(Boolean);
+  const activeCompanies = companies.length > 0 ? companies : companiesList;
+  const selectedCompanies = compareIds.map((cid) => activeCompanies.find((c) => c.id === cid)).filter(Boolean);
   const canCompare = compareIds.length >= 2;
   const slots = Array.from({ length: 4 }, (_, i) => selectedCompanies[i] || null);
 
@@ -92,7 +93,8 @@ function CompareDrawer({ compareIds, onRemove, onClear }) {
 CompareDrawer.propTypes = {
   compareIds: PropTypes.arrayOf(PropTypes.string).isRequired,
   onRemove: PropTypes.func.isRequired,
-  onClear: PropTypes.func.isRequired
+  onClear: PropTypes.func.isRequired,
+  companies: PropTypes.arrayOf(PropTypes.object)
 };
 
 export default CompareDrawer;

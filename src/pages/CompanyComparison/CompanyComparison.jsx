@@ -1,5 +1,6 @@
+import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { companiesList } from '../../data/companiesData';
+import { getCompanies } from '../../services/api';
 import { useCompare } from '../../hooks/useCompare';
 import './CompanyComparison.css';
 
@@ -18,12 +19,68 @@ function CompanyComparison() {
   const [searchParams] = useSearchParams();
   const { compareIds, removeFromCompare, clearCompare } = useCompare();
 
+  const [companies, setCompanies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    getCompanies()
+      .then((data) => {
+        if (isMounted) {
+          setCompanies(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load comparison data.');
+          setLoading(false);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Get active list from URL query parameters first, fallback to compare context if query is empty
   const urlIds = searchParams.get('ids')?.split(',').filter(Boolean) || [];
   const activeCompareIds = urlIds.length > 0 ? urlIds : compareIds;
 
+  if (loading) {
+    return (
+      <div className="compare-page bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '60vh' }}>
+        <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
+          <div className="spinner-border text-accent mb-3" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="text-muted">Loading comparison details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="compare-page bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '60vh' }}>
+        <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
+          <span className="text-uppercase text-accent letter-spacing-widest fs-7 fw-semibold d-block mb-3">
+            Compare Studios
+          </span>
+          <h1 className="h2 text-serif fw-bold text-main mb-3">Unavailable</h1>
+          <p className="text-muted mb-4 lead" style={{ fontSize: '1rem' }}>
+            {error}
+          </p>
+          <Link to="/companies" className="btn btn-luxury">
+            Browse Design Studios
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const selectedCompanies = activeCompareIds
-    .map((cid) => companiesList.find((c) => c.id === cid))
+    .map((cid) => companies.find((c) => c.id === cid))
     .filter(Boolean);
 
   const hasEnoughStudios = selectedCompanies.length >= 1;

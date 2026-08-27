@@ -1,47 +1,74 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../../data/materials';
+import { getMaterials } from '../../services/api';
 import { useMaterialPreferences } from '../../hooks/useMaterialPreferences';
 import MaterialPreferenceSummary from '../../components/MaterialPreferenceSummary/MaterialPreferenceSummary';
 import SectionTitle from '../../components/SectionTitle/SectionTitle';
 import './Materials.css';
 
-const CATEGORY_LIST = [
-  {
-    ...CATEGORIES.wood,
-    accent: '#8B6914',
-    bg: 'rgba(139, 105, 20, 0.06)',
-    icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2L12 22M5 7l7-5 7 5M5 17l7 5 7-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    )
-  },
-  {
-    ...CATEGORIES.glass,
-    accent: '#1A6B8A',
-    bg: 'rgba(26, 107, 138, 0.06)',
-    icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-        <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M4 8h16M4 14h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      </svg>
-    )
-  },
-  {
-    ...CATEGORIES.paint,
-    accent: '#8A2F1A',
-    bg: 'rgba(138, 47, 26, 0.06)',
-    icon: (
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-        <path d="M19 11H5a2 2 0 00-2 2v6a2 2 0 002 2h14a2 2 0 002-2v-6a2 2 0 00-2-2z" stroke="currentColor" strokeWidth="1.5"/>
-        <path d="M12 3v8M8 7l4-4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    )
-  }
-];
-
 function Materials() {
   const { preferences, removeMaterial, clearAll } = useMaterialPreferences();
+  const [materials, setMaterials] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+    getMaterials()
+      .then((data) => {
+        if (isMounted) {
+          setMaterials(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        if (isMounted) setLoading(false);
+      });
+    return () => { isMounted = false; };
+  }, []);
+
+  const woodCount = materials.filter(m => m.category === 'wood').length;
+  const glassCount = materials.filter(m => m.category === 'glass').length;
+  const paintCount = materials.filter(m => m.category === 'paint').length;
+
+  const categoryList = [
+    {
+      ...CATEGORIES.wood,
+      count: loading ? CATEGORIES.wood.count : woodCount,
+      accent: '#8B6914',
+      bg: 'rgba(139, 105, 20, 0.06)',
+      icon: (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L12 22M5 7l7-5 7 5M5 17l7 5 7-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      )
+    },
+    {
+      ...CATEGORIES.glass,
+      count: loading ? CATEGORIES.glass.count : glassCount,
+      accent: '#1A6B8A',
+      bg: 'rgba(26, 107, 138, 0.06)',
+      icon: (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+          <path d="M4 8h16M4 14h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+        </svg>
+      )
+    },
+    {
+      ...CATEGORIES.paint,
+      count: loading ? CATEGORIES.paint.count : paintCount,
+      accent: '#8A2F1A',
+      bg: 'rgba(138, 47, 26, 0.06)',
+      icon: (
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <path d="M19 11H5a2 2 0 00-2 2v6a2 2 0 002 2h14a2 2 0 002-2v-6a2 2 0 00-2-2z" stroke="currentColor" strokeWidth="1.5"/>
+          <path d="M12 3v8M8 7l4-4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      )
+    }
+  ];
 
   return (
     <div className="materials-page">
@@ -71,15 +98,15 @@ function Materials() {
             <div className="col-lg-4 text-lg-end">
               <div className="materials-hero-stats d-flex gap-4 justify-content-lg-end">
                 <div className="text-center">
-                  <span className="d-block stat-big-num">5</span>
+                  <span className="d-block stat-big-num">{loading ? 5 : woodCount}</span>
                   <span className="stat-big-label">Wood Types</span>
                 </div>
                 <div className="text-center">
-                  <span className="d-block stat-big-num">5</span>
+                  <span className="d-block stat-big-num">{loading ? 5 : glassCount}</span>
                   <span className="stat-big-label">Glass Types</span>
                 </div>
                 <div className="text-center">
-                  <span className="d-block stat-big-num">5</span>
+                  <span className="d-block stat-big-num">{loading ? 5 : paintCount}</span>
                   <span className="stat-big-label">Paint Finishes</span>
                 </div>
               </div>
@@ -98,7 +125,7 @@ function Materials() {
           />
 
           <div className="row g-4">
-            {CATEGORY_LIST.map((cat) => (
+            {categoryList.map((cat) => (
               <div key={cat.id} className="col-12 col-md-4">
                 <div className="mat-cat-card" style={{ '--cat-accent': cat.accent, '--cat-bg': cat.bg }}>
                   {/* Image */}

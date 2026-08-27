@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { designsData } from '../../data/designs';
+import { getDesign } from '../../services/api';
 import { useWishlist } from '../../hooks/useWishlist';
 import DesignCard from '../../components/DesignCard/DesignCard';
 import './DesignDetails.css';
@@ -9,13 +10,56 @@ function DesignDetails() {
   const { id } = useParams();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
-  const designId = Number(id);
-  const design = designsData.find((d) => d.id === designId);
+  const [design, setDesign] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [prevId, setPrevId] = useState(id);
 
   const [hasImageError, setHasImageError] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
-  if (!design) {
+  if (id !== prevId) {
+    setPrevId(id);
+    setLoading(true);
+    setError(null);
+    setDesign(null);
+    setHasImageError(false);
+  }
+
+  useEffect(() => {
+    let isMounted = true;
+    getDesign(id)
+      .then((data) => {
+        if (isMounted) {
+          setDesign(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load design details.');
+          setLoading(false);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '60vh' }}>
+        <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
+          <div className="spinner-border text-accent mb-3" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="text-muted">Loading design showcase...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !design) {
     return (
       <div className="bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '60vh' }}>
         <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
@@ -24,7 +68,7 @@ function DesignDetails() {
           </span>
           <h1 className="h2 text-serif fw-bold text-main mb-3">Design Not Found</h1>
           <p className="text-muted mb-4 lead" style={{ fontSize: '1rem' }}>
-            The interior design concept you are looking for does not exist or has been removed.
+            {error || 'The interior design concept you are looking for does not exist or has been removed.'}
           </p>
           <Link to="/designs" className="btn btn-luxury">
             Browse All Designs
@@ -51,14 +95,14 @@ function DesignDetails() {
 
   // Find related designs (other designs in the same category, or fallback to others)
   const relatedDesigns = designsData
-    .filter((d) => d.id !== design.id)
-    .filter((d) => d.category === design.category)
+    .filter((d) => Number(d.id) !== Number(design.id))
+    .filter((d) => d.category.toLowerCase() === design.category.toLowerCase())
     .slice(0, 3);
 
   // If less than 2 in same category, grab other designs
   const suggestions = relatedDesigns.length >= 2 
     ? relatedDesigns 
-    : designsData.filter((d) => d.id !== design.id).slice(0, 3);
+    : designsData.filter((d) => Number(d.id) !== Number(design.id)).slice(0, 3);
 
   return (
     <div className="design-details-page">

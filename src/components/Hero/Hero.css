@@ -1,7 +1,37 @@
-/* Hero Styles */
+/* Hero Styles with Background Video */
 .hero-section {
-  padding: 1.5rem 0 2rem 0; /* Significantly reduced to bring Hero closer to Navbar */
-  overflow: visible;
+  position: relative;
+  min-height: 100svh;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(18, 18, 18, 0.55); /* Subtle dark overlay for premium contrast */
+  z-index: 1;
+}
+
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-label {
@@ -11,63 +41,33 @@
 .hero-heading {
   font-size: 3.25rem;
   line-height: 1.15;
+  color: #ffffff; /* Contrast override for background video */
 }
 
 .hero-description {
   font-size: 1.1rem;
   line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85) !important; /* Contrast override for background video */
 }
 
-/* Image framing */
-.hero-image-container {
-  max-width: 540px;
+/* Light button styles over dark background */
+.hero-section .btn-luxury-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-.hero-image {
-  width: 100%;
-  height: 480px;
-  object-fit: cover;
-  border-radius: 8px !important;
-  border: 1px solid rgba(181, 138, 85, 0.1);
+.hero-section .btn-luxury-outline:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--bg-dark);
 }
 
-/* Floating Glassmorphic Badge */
-.hero-floating-badge {
-  position: absolute;
-  bottom: 2.5rem;
-  left: -2.5rem;
-  background-color: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(181, 138, 85, 0.15);
-  border-radius: 6px;
-  width: 220px;
-  z-index: 5;
-  transition: var(--transition-smooth);
-}
-
-.hero-floating-badge:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(181, 138, 85, 0.12);
-  border-color: var(--color-accent);
-}
-
-.badge-number {
-  line-height: 1;
-  font-size: 2.5rem !important;
-  margin-bottom: 0.25rem;
-}
-
-.badge-text {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.trust-indicator {
+.hero-section .trust-indicator {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   font-weight: 500;
-  border-top: 1px solid rgba(181, 138, 85, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.6);
   padding-top: 0.75rem;
   display: inline-block;
 }
@@ -77,32 +77,11 @@
   .hero-heading {
     font-size: 2.75rem;
   }
-  .hero-image {
-    height: 420px;
-  }
 }
 
 @media (max-width: 991.98px) {
-  .hero-section {
-    padding: 2rem 0 2.5rem 0; /* Reduced top/bottom padding when stacked */
-  }
   .hero-heading {
     font-size: 2.5rem;
-  }
-  .hero-image-container {
-    max-width: 460px;
-    margin-top: 2.5rem;
-  }
-  .hero-image {
-    height: 380px;
-  }
-  .hero-floating-badge {
-    left: -1rem;
-    bottom: 1.5rem;
-    width: 200px;
-  }
-  .badge-number {
-    font-size: 2.2rem !important;
   }
 }
 
@@ -110,32 +89,11 @@
   .hero-heading {
     font-size: 2.25rem;
   }
-  .hero-image {
-    height: 320px;
-  }
 }
 
 @media (max-width: 575.98px) {
-  .hero-section {
-    padding: 1.5rem 0;
-  }
   .hero-heading {
     font-size: 2rem;
-  }
-  .hero-image-container {
-    max-width: 100%;
-    margin-top: 2rem;
-  }
-  .hero-image {
-    height: 280px;
-  }
-  .hero-floating-badge {
-    position: relative;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    margin-top: 1.5rem;
-    box-shadow: var(--shadow-subtle);
   }
   .hero-ctas {
     width: 100%;
@@ -148,8 +106,5 @@
 @media (max-width: 375px) {
   .hero-heading {
     font-size: 1.85rem;
-  }
-  .hero-image {
-    height: 240px;
   }
 }

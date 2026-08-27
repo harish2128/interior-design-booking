@@ -9,10 +9,12 @@ const COMPARE_FIELDS = [
   { key: 'finish', label: 'Available Finishes' },
 ];
 
-function MaterialComparison({ compareIds, onRemove, onClear, category }) {
+function MaterialComparison({ compareIds, onRemove, onClear, category, materials: propMaterials = [] }) {
   if (compareIds.length === 0) return null;
 
-  const materials = compareIds.map((id) => getMaterialById(id)).filter(Boolean);
+  const materials = propMaterials.length > 0
+    ? compareIds.map((id) => propMaterials.find((m) => m.id === id)).filter(Boolean)
+    : compareIds.map((id) => getMaterialById(id)).filter(Boolean);
   const canCompare = materials.length >= 2;
 
   return (
@@ -131,7 +133,8 @@ MaterialComparison.propTypes = {
   compareIds: PropTypes.arrayOf(PropTypes.string).isRequired,
   onRemove: PropTypes.func.isRequired,
   onClear: PropTypes.func.isRequired,
-  category: PropTypes.string.isRequired
+  category: PropTypes.string.isRequired,
+  materials: PropTypes.arrayOf(PropTypes.object)
 };
 
 export default MaterialComparison;

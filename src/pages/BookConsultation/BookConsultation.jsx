@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { companiesList } from '../../data/companiesData';
+import { createBooking } from '../../services/api';
 import { designsData } from '../../data/designs';
 import { woodMaterials, glassMaterials, paintMaterials, getMaterialById } from '../../data/materials';
 import { useMaterialPreferences } from '../../hooks/useMaterialPreferences';
@@ -175,10 +176,23 @@ function BookConsultation() {
     const selectedPaint = preferences.paint.map(id => getMaterialById(id)?.name).filter(Boolean);
     const allSelectedMaterials = [...selectedWood, ...selectedGlass, ...selectedPaint];
 
+    let loggedInUser = null;
+    try {
+      const rawUser = localStorage.getItem('interiorspace_current_user');
+      if (rawUser) {
+        loggedInUser = JSON.parse(rawUser);
+      }
+    } catch (e) {
+      console.error('Error reading logged in user:', e);
+    }
+
     const newBooking = {
       id: bookingId,
+      bookingId: bookingId,
+      userId: loggedInUser?.id || '',
       companyId: formData.companyId,
       companyName: selectedCompany?.name || 'Interior Design Studio',
+      design: formData.designCategory,
       designCategory: formData.designCategory,
       materials: allSelectedMaterials,
       propertyType: formData.propertyType,
@@ -186,26 +200,37 @@ function BookConsultation() {
       budget: formData.budget,
       city: formData.city,
       description: formData.description,
+      preferredDate: formData.date,
       date: formData.date,
+      preferredTime: formData.time,
       time: formData.time,
+      customerName: formData.fullName,
       fullName: formData.fullName,
       email: formData.email,
       phone: formData.phone,
+      status: 'Confirmed',
       createdAt: new Date().toISOString()
     };
 
-    // Load existing, append, and save
-    try {
-      const existingRaw = localStorage.getItem('interiorspace_bookings');
-      const existing = existingRaw ? JSON.parse(existingRaw) : [];
-      const updated = [newBooking, ...existing];
-      localStorage.setItem('interiorspace_bookings', JSON.stringify(updated));
-    } catch (e) {
-      console.error('Error saving booking to localStorage:', e);
-    }
-
-    // Redirect to confirmation page
-    navigate(`/booking-confirmation?id=${bookingId}`);
+    createBooking(newBooking)
+      .then((createdBooking) => {
+        const savedId = createdBooking.id;
+        // Save to localStorage as a fallback only
+        try {
+          const existingRaw = localStorage.getItem('interiorspace_bookings');
+          const existing = existingRaw ? JSON.parse(existingRaw) : [];
+          const updated = [{ ...newBooking, id: savedId }, ...existing];
+          localStorage.setItem('interiorspace_bookings', JSON.stringify(updated));
+        } catch (e) {
+          console.error('Error saving booking to localStorage:', e);
+        }
+        // Redirect to confirmation page
+        navigate(`/booking-confirmation?id=${savedId}`);
+      })
+      .catch((err) => {
+        console.error(err);
+        alert('Something went wrong. Please try again.');
+      });
   };
 
   // Helper: toggle inline material selections in step 3

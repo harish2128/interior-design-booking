@@ -1,0 +1,1119 @@
+{
+  "users": [],
+  "companies": [
+    {
+      "id": "c1",
+      "name": "Livspace",
+      "tagline": "Refined modernism & bespoke luxury residences",
+      "city": "Chennai",
+      "founded": 2014,
+      "rating": 4.9,
+      "reviewsCount": 128,
+      "completedProjects": 86,
+      "startingPriceNum": 1200,
+      "startingPrice": "₹1,200 / sq.ft",
+      "priceTier": "Premium (₹1.2k–₹1.5k/sq.ft)",
+      "specialty": "Full Home Makeovers",
+      "styles": [
+        "Contemporary",
+        "Modern Luxury",
+        "Minimalist"
+      ],
+      "coverImage": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80",
+      "verified": true,
+      "awards": [
+        "Architectural Digest Top 50 (2024)",
+        "Luxe Red Award Winner"
+      ],
+      "leadDesigner": "Alexander Vance",
+      "turnaround": "4–8 Weeks",
+      "features": [
+        "3D Photorealistic Architectural Walkthroughs",
+        "Turnkey Procurement & White-Glove Installation",
+        "Custom Millwork & Italian Furniture Sourcing",
+        "Dedicated On-Site Project Architect"
+      ],
+      "description": "Livspace crafts high-end residential interiors characterized by quiet sophistication, textural richness, and tailored spatial choreography for discerning homeowners."
+    },
+    {
+      "id": "c2",
+      "name": "HomeLane",
+      "tagline": "Japandi harmony and sustainable natural sanctuaries",
+      "city": "Coimbatore",
+      "founded": 2017,
+      "rating": 5,
+      "reviewsCount": 94,
+      "completedProjects": 62,
+      "startingPriceNum": 1000,
+      "startingPrice": "₹1,000 / sq.ft",
+      "priceTier": "Mid-Range (₹1.0k–₹1.2k/sq.ft)",
+      "specialty": "Minimalist & Japandi",
+      "styles": [
+        "Japandi",
+        "Scandinavian",
+        "Organic Modern"
+      ],
+      "coverImage": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+      "verified": true,
+      "awards": [
+        "Green Design Guild 2023",
+        "Interior Design Best of Year"
+      ],
+      "leadDesigner": "Marcus Thorn",
+      "turnaround": "3–6 Weeks",
+      "features": [
+        "Zero-VOC & FSC-Certified Sustainable Materials",
+        "Japanese Acoustic Slatted Cladding",
+        "Custom Biophilic Lighting Systems",
+        "Handcrafted Hinoki & Oak Millwork"
+      ],
+      "description": "HomeLane balances Scandinavian functionality with Japanese wabi-sabi aesthetics, delivering serene, uncluttered living spaces that elevate daily well-being."
+    },
+    {
+      "id": "c3",
+      "name": "DesignCafe",
+      "tagline": "Grand European elegance and opulent modern living",
+      "city": "Chennai",
+      "founded": 2011,
+      "rating": 4.8,
+      "reviewsCount": 156,
+      "completedProjects": 120,
+      "startingPriceNum": 1400,
+      "startingPrice": "₹1,400 / sq.ft",
+      "priceTier": "Ultra Luxury (₹1.4k+/sq.ft)",
+      "specialty": "Luxury Living Spaces",
+      "styles": [
+        "Modern Luxury",
+        "Art Deco",
+        "Neoclassical"
+      ],
+      "coverImage": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+      "verified": true,
+      "awards": [
+        "World Luxury Living Award 2024",
+        "Elle Decor A-List"
+      ],
+      "leadDesigner": "Elena Rostova",
+      "turnaround": "6–12 Weeks",
+      "features": [
+        "Imported Italian Calacatta & Nero Marquina Stone",
+        "Art-Curation & Museum-Grade Lighting Design",
+        "Custom Velvet & Leather Upholstery Studios",
+        "Smart Home Automation & Climate-Controlled Wine Cellars"
+      ],
+      "description": "DesignCafe brings dramatic high-contrast luxury to coastal estates, penthouse suites, and sprawling metropolitan residences across Tamil Nadu."
+    },
+    {
+      "id": "c4",
+      "name": "Bonito Designs",
+      "tagline": "High-precision modular culinary and storage environments",
+      "city": "Madurai",
+      "founded": 2016,
+      "rating": 4.7,
+      "reviewsCount": 110,
+      "completedProjects": 95,
+      "startingPriceNum": 1100,
+      "startingPrice": "₹1,100 / sq.ft",
+      "priceTier": "Mid-Range (₹1.0k–₹1.2k/sq.ft)",
+      "specialty": "Modular Kitchens & Wardrobes",
+      "styles": [
+        "Contemporary",
+        "Industrial Chic",
+        "Minimalist"
+      ],
+      "coverImage": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
+      "verified": true,
+      "awards": [
+        "Kitchen Innovations Award 2023"
+      ],
+      "leadDesigner": "David Kester",
+      "turnaround": "3–5 Weeks",
+      "features": [
+        "German Soft-Close Blum Motion Hardware",
+        "Anti-Fingerprint Nanotech Fenix Laminates",
+        "Integrated Concealed LED Strip Lighting",
+        "Quartz & Porcelain Heat-Resistant Countertops"
+      ],
+      "description": "Specialists in high-efficiency modular culinary architecture, bespoke walk-in dressing rooms, and smart ergonomic kitchen installations."
+    }
+  ],
+  "designs": [
+    {
+      "id": "1",
+      "title": "Warm Contemporary Living",
+      "category": "Living Room",
+      "style": "Contemporary",
+      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_living.png",
+      "designer": "Alexander Vance",
+      "roomSize": "480 sq. ft.",
+      "duration": "4 Weeks",
+      "description": "An open-concept living environment balancing warm architectural tones with streamlined bespoke furniture. Soft directional cove lighting accents sculpted plaster walls and tailored bouclé seating, creating an inviting space engineered for both relaxed evenings and elevated entertaining.",
+      "features": [
+        "Custom floor-to-ceiling fluted wood accent wall",
+        "Integrated dimmable 2700K LED ambient cove lighting",
+        "Low-profile Italian bouclé modular sectional",
+        "Concealed architectural wire management and built-in media niche",
+        "Double-height sheer Belgian linen window drapery"
+      ],
+      "materials": [
+        "Natural White Oak Millwork",
+        "Honed Roman Travertine",
+        "Textured Cream Bouclé",
+        "Brushed Champagne Brass Accents",
+        "Belgian Washed Linen"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Japandi Minimalist Lounge",
+      "category": "Living Room",
+      "style": "Japandi",
+      "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/hero_interior.png",
+      "designer": "Marcus Thorn",
+      "roomSize": "420 sq. ft.",
+      "duration": "5 Weeks",
+      "description": "Harmonizing Japanese wabi-sabi tranquility with clean Scandinavian functionality. Low-slung solid timber seating, tactile clay limewash walls, and curated paper lanterns foster a serene, grounded atmosphere with plenty of natural daylight.",
+      "features": [
+        "Hand-applied mineral limewash wall finish",
+        "Low-profile solid Hinoki wood low coffee table",
+        "Curated Noguchi-style washi paper pendant lighting",
+        "Concealed acoustic wall panels behind micro-slat cladding",
+        "Handwoven natural jute and wool floor rug"
+      ],
+      "materials": [
+        "Solid Hinoki & Ash Wood",
+        "Mineral Clay Limewash",
+        "Organic Textured Cotton",
+        "Handmade Ceramic Vessels",
+        "Blackened Steel Details"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Monochrome Luxury Loft",
+      "category": "Living Room",
+      "style": "Modern Luxury",
+      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/service_home.png",
+      "designer": "Elena Rostova",
+      "roomSize": "560 sq. ft.",
+      "duration": "6 Weeks",
+      "description": "A dramatic, high-contrast living gallery featuring double-height ceiling volumes, dark architectural woodwork, and plush velvet seating. Polished Nero Marquina accents and statement floor-to-ceiling glass capture panoramic city views.",
+      "features": [
+        "Double-height linear fireplace clad in dark stone",
+        "Custom recessed art lighting with museum-grade CRI 98+",
+        "Architectural black metal sliding partition doors",
+        "Curated velvet swivel lounge chairs in charcoal tones",
+        "Automated dual-roller smart sunshades"
+      ],
+      "materials": [
+        "Nero Marquina Marble",
+        "Charcoal Stained Walnut",
+        "Matte Black Anodized Aluminum",
+        "Plush Mohair & Velvet",
+        "Polished Bronze Trim"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Nordic Serenity Suite",
+      "category": "Bedroom",
+      "style": "Scandinavian",
+      "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_bedroom.png",
+      "designer": "Alexander Vance",
+      "roomSize": "360 sq. ft.",
+      "duration": "3 Weeks",
+      "description": "Designed as an uncluttered peaceful haven, this bedroom emphasizes soft tactile layers, light blonde ash timber, and muted sage accents. Generous natural light and acoustic wall padding guarantee deep, restorative rest.",
+      "features": [
+        "Custom floating upholstered headboard with integrated bedside tables",
+        "Touch-activated recessed reading sconces",
+        "Full-height wardrobe with fluted glass and internal LED illumination",
+        "Concealed motorized blackout shades",
+        "Zero-VOC breathable acoustic wall upholstery"
+      ],
+      "materials": [
+        "Nordic Blonde Ash Wood",
+        "Heather Grey Wool Felt",
+        "Organic Washed Percale Cotton",
+        "Satin Nickel Hardware",
+        "Natural Sisal Carpeting"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Modern Parisian Master",
+      "category": "Bedroom",
+      "style": "Modern Luxury",
+      "image": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/service_bedroom.png",
+      "designer": "Elena Rostova",
+      "roomSize": "410 sq. ft.",
+      "duration": "5 Weeks",
+      "description": "Timeless Haussmann-inspired wall paneling reimagined with crisp contemporary tailoring. An oversized custom velvet platform bed, crystal geometric chandelier, and subtle gold inlay bring effortless European sophistication.",
+      "features": [
+        "Classical bespoke wall boiserie moulding with matte chalk finish",
+        "Sculptural brass and hand-blown glass chandelier",
+        "Walk-in dressing suite with tinted glass display vitrines",
+        "Custom herringbone parquet oak flooring",
+        "Integrated aroma diffusion and smart climate vents"
+      ],
+      "materials": [
+        "French Chevron Oak",
+        "Emerald & Taupe Velvet",
+        "Brushed Gold Leaf",
+        "Fluted Smoked Glass",
+        "Calacatta Viola Marble Tops"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Earthy Minimalist Haven",
+      "category": "Bedroom",
+      "style": "Minimalist",
+      "image": "https://images.unsplash.com/photo-1540518614846-7ede433c4ef2?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_bedroom.png",
+      "designer": "Marcus Thorn",
+      "roomSize": "340 sq. ft.",
+      "duration": "3 Weeks",
+      "description": "A calming master retreat rooted in organic minimalism. Warm terracotta tones, rounded plaster headboard alcoves, and woven natural fibers create an unpretentious environment centered on wellness and peace.",
+      "features": [
+        "Architectural curved plaster alcove niche above bed",
+        "Low-profile solid cedar platform frame with concealed storage",
+        "Linen pendant shade diffusing warm 2200K sunset light",
+        "Seamless micro-cement accent flooring with radiant heating",
+        "Frameless floor-to-ceiling mirror with back illumination"
+      ],
+      "materials": [
+        "Natural Red Cedar",
+        "Hand-thrown Terracotta",
+        "Raw Linen & Silk Blend",
+        "Micro-cement Plaster",
+        "Aged Pewter Accents"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Monochrome Architectural Kitchen",
+      "category": "Kitchen",
+      "style": "Contemporary",
+      "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_kitchen.png",
+      "designer": "Elena Rostova",
+      "roomSize": "320 sq. ft.",
+      "duration": "6 Weeks",
+      "description": "A showpiece culinary space featuring monolithic quartz surfaces and handleless matte black cabinetry. Designed for seamless ergonomics, the layout integrates commercial-grade flush appliances and a dramatic waterfall cantilever island.",
+      "features": [
+        "12-foot seamless quartz waterfall kitchen island with prep sink",
+        "Handleless push-to-open touch cabinetry with soft-close Blum hardware",
+        "Fully integrated column refrigeration and induction cooktop",
+        "Hidden walk-in butler pantry with preparation station",
+        "Concealed downdraft ventilation with acoustic silencer"
+      ],
+      "materials": [
+        "Calacatta Gold Quartz",
+        "Matte Soft-Touch Black Laminate",
+        "Dark Smoked Ash Veneer",
+        "Gunmetal Stainless Steel",
+        "Fluted LED Channel Lighting"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Warm Walnut & Brass Kitchen",
+      "category": "Kitchen",
+      "style": "Modern Luxury",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/service_kitchen.png",
+      "designer": "Alexander Vance",
+      "roomSize": "380 sq. ft.",
+      "duration": "5 Weeks",
+      "description": "Rich American walnut timber pairs with solid brass accents and leathered granite counters to deliver warmth and enduring elegance. Open slatted shelving invites display of artisan ceramics and culinary essentials.",
+      "features": [
+        "Book-matched grain walnut millwork with custom brass reveal details",
+        "Leathered titanium granite countertops and matching full backsplash",
+        "Custom brushed brass bridge faucet with pull-down spray",
+        "Under-cabinet temperature-tunable task illumination",
+        "Built-in temperature-controlled wine column display"
+      ],
+      "materials": [
+        "American Black Walnut",
+        "Leathered Titanium Granite",
+        "Solid Unlacquered Brass",
+        "Smoked Glass Cabinet Fronts",
+        "Handmade Ceramic Subway Tile"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Scandinavian Clean Chef's Kitchen",
+      "category": "Kitchen",
+      "style": "Scandinavian",
+      "image": "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_kitchen.png",
+      "designer": "Marcus Thorn",
+      "roomSize": "290 sq. ft.",
+      "duration": "4 Weeks",
+      "description": "Bright, airy, and hyper-functional. Blonde wood lower cabinetry combined with crisp off-white upper units keeps the space expansive. Thoughtful pull-out spice larders and recycling sorters make daily cooking an effortless delight.",
+      "features": [
+        "Corner pull-out LeMans pantry organizers",
+        "Honed white composite stone counters with drip grooving",
+        "Built-in herb planter box with integrated micro-grow lights",
+        "Floating solid birch display shelves with magnetic knife rack",
+        "Matte white induction hob with minimalist rotary dials"
+      ],
+      "materials": [
+        "Blonde Baltic Birch",
+        "Honed White Corian",
+        "Matte White Powder-Coated Metal",
+        "Natural Soapstone",
+        "Brushed Chrome Fixtures"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Zen Japandi Spa Bathroom",
+      "category": "Bathroom",
+      "style": "Japandi",
+      "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_bathroom.png",
+      "designer": "Marcus Thorn",
+      "roomSize": "220 sq. ft.",
+      "duration": "4 Weeks",
+      "description": "A sanctuary of renewal inspired by Japanese onsen culture. A freestanding stone resin soaking tub is framed by moisture-resistant cedar slats, river rock borders, and a rain shower enclave with thermostatic digital controls.",
+      "features": [
+        "Solid matte stone resin oval freestanding soaking tub",
+        "Ceiling-mounted oversized rain shower head with body jets",
+        "Waterproof Japanese Hinoki wood bench and slatted deck",
+        "Floating double vanity with integrated ramp sink basins",
+        "Concealed perimeter floor wash lighting"
+      ],
+      "materials": [
+        "Matte Stone Resin",
+        "Waterproof Hinoki Wood",
+        "Natural River Stone Pebbles",
+        "Honed Grey Basalt Tiles",
+        "Brushed Gunmetal Trim"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Fluted Oak & Terrazzo Sanctuary",
+      "category": "Bathroom",
+      "style": "Contemporary",
+      "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_bathroom.png",
+      "designer": "Alexander Vance",
+      "roomSize": "190 sq. ft.",
+      "duration": "3 Weeks",
+      "description": "Playful yet refined, this bath retreat features large-format neutral terrazzo floor and shower walls contrasted against a warm fluted oak vanity. Circular backlit mirrors add soft, flattering, shadow-free grooming illumination.",
+      "features": [
+        "Custom curved fluted oak vanity with soft-closing drawers",
+        "Dual circular anti-fog LED backlit mirrors with touch dimmer",
+        "Walk-in curbless shower with invisible linear floor drain",
+        "Wall-hung smart toilet with concealed in-wall carrier tank",
+        "Electric heated towel rail in brushed champagne gold"
+      ],
+      "materials": [
+        "Italian Custom Terrazzo",
+        "Fluted Natural White Oak",
+        "Brushed Champagne Gold Hardware",
+        "Frost-Treated Architectural Glass",
+        "Porcelain Mosaic Accent Tile"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Dark Travertine Luxury Ensuite",
+      "category": "Bathroom",
+      "style": "Modern Luxury",
+      "image": "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=80",
+      "fallbackImage": "/src/assets/inspire_bathroom.png",
+      "designer": "Elena Rostova",
+      "roomSize": "260 sq. ft.",
+      "duration": "5 Weeks",
+      "description": "Moody, theatrical, and deeply luxurious. Clad floor-to-ceiling in silver vein-cut travertine with matte black thermostatic fixtures, this ensuite features an expansive glass-enclosed steam shower with built-in benching.",
+      "features": [
+        "Full steam shower enclosure with aromatherapy vapor generator",
+        "Vein-cut silver travertine wall slabs with bookmatched veins",
+        "Custom tinted glass shower partition with sliding track system",
+        "Sculptural black granite vessel sinks on cantilevered marble",
+        "Warm ambient recessed toe-kick and niche illumination"
+      ],
+      "materials": [
+        "Silver Vein-Cut Travertine",
+        "Honed Absolute Black Granite",
+        "Matte Black PVD Solid Brass",
+        "Tinted Smoked Glass",
+        "Polished Nickel Trim"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "wood-1",
+      "name": "Teak Wood",
+      "category": "wood",
+      "image": "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=800&q=80",
+      "description": "A premium tropical hardwood prized for its natural oils, deep golden-brown grain, and outstanding resistance to moisture and insects. Teak is the gold standard for high-end furniture and exterior joinery.",
+      "bestFor": [
+        "Outdoor Furniture",
+        "Flooring",
+        "Kitchen Cabinets",
+        "Bedroom Wardrobes",
+        "Dining Tables"
+      ],
+      "advantages": [
+        "Naturally resistant to moisture, rot, and insects",
+        "Rich warm grain with timeless aesthetic appeal",
+        "Extremely long lifespan — 50+ years with care",
+        "Dimensional stability; minimal warping or cracking",
+        "Improves with age, developing a silver-grey patina outdoors"
+      ],
+      "limitations": [
+        "Premium cost — among the most expensive hardwoods",
+        "Heavy weight makes installation more complex",
+        "Requires periodic oiling to maintain indoor luster",
+        "Sustainability concerns — choose FSC-certified sources"
+      ],
+      "priceLevel": "Premium",
+      "durability": "Very High",
+      "maintenance": "Low",
+      "finish": "Natural Oil, Lacquer, Wax Polish",
+      "features": [
+        "Water Resistant",
+        "Insect Resistant",
+        "Long Lifespan",
+        "Stable Grain"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Kitchen",
+        "Office"
+      ]
+    },
+    {
+      "id": "wood-2",
+      "name": "Plywood",
+      "category": "wood",
+      "image": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=800&q=80",
+      "description": "Engineered wood made by bonding multiple thin veneers of wood together in alternating grain directions. Plywood offers excellent structural strength, dimensional stability, and wide versatility at a mid-range price point.",
+      "bestFor": [
+        "Kitchen Cabinets",
+        "Wardrobes",
+        "Shelving",
+        "Furniture Carcasses",
+        "Subfloors"
+      ],
+      "advantages": [
+        "High strength-to-weight ratio",
+        "Resistant to warping and cracking when moisture-treated",
+        "Available in various grades for interior and exterior use",
+        "Good screw-holding ability",
+        "Cost-effective for large-area cabinet work"
+      ],
+      "limitations": [
+        "Edges require banding or finishing to look neat",
+        "Quality varies significantly between manufacturers",
+        "Not as aesthetically refined as solid wood on visible surfaces",
+        "Interior-grade plywood not suitable for damp areas"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "High",
+      "maintenance": "Low",
+      "finish": "Veneer, Laminate, Primer & Paint",
+      "features": [
+        "Structural Strength",
+        "Warp Resistant",
+        "Versatile",
+        "Widely Available"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Kitchen",
+        "Office"
+      ]
+    },
+    {
+      "id": "wood-3",
+      "name": "MDF",
+      "category": "wood",
+      "image": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80",
+      "description": "Medium-Density Fibreboard is an engineered composite panel made by binding wood fibres with resin under heat and pressure. MDF delivers a perfectly smooth, consistent surface ideal for painting, routing, and CNC-machined decorative panels.",
+      "bestFor": [
+        "Painted Cabinet Doors",
+        "Decorative Paneling",
+        "Skirting Boards",
+        "Shelving",
+        "TV Units"
+      ],
+      "advantages": [
+        "Ultra-smooth surface perfect for high-gloss paint finishes",
+        "No visible grain — takes routing and CNC carving beautifully",
+        "More affordable than solid wood or premium plywood",
+        "Consistent density and dimensionally stable in dry environments",
+        "Easy to cut and shape with standard woodworking tools"
+      ],
+      "limitations": [
+        "Very heavy — not suitable for large overhead structures",
+        "Susceptible to swelling and delamination in humid conditions",
+        "Poor screw-holding at edges compared to plywood",
+        "Cannot be sanded down and re-used as easily",
+        "Contains formaldehyde resins — choose low-emission grades"
+      ],
+      "priceLevel": "Budget",
+      "durability": "Standard",
+      "maintenance": "Medium",
+      "finish": "High-Gloss Paint, Lacquer, Laminate, Veneer",
+      "features": [
+        "Smooth Surface",
+        "CNC Friendly",
+        "Affordable",
+        "Paint Ready"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Office"
+      ]
+    },
+    {
+      "id": "wood-4",
+      "name": "Solid Wood",
+      "category": "wood",
+      "image": "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=800&q=80",
+      "description": "Furniture and cabinetry crafted entirely from natural timber — typically oak, walnut, sheesham, or mango — with no engineered core. Solid wood brings unmatched warmth, authenticity, and heirloom quality to interior spaces.",
+      "bestFor": [
+        "Dining Tables",
+        "Bedroom Beds",
+        "Study Desks",
+        "Bookshelves",
+        "Living Room Furniture"
+      ],
+      "advantages": [
+        "Natural character with unique grain patterns in every piece",
+        "Can be sanded, refinished, and repaired multiple times",
+        "Exceptional longevity — properly maintained pieces last generations",
+        "Increases in value and character over time",
+        "Strong and structurally superior for load-bearing furniture"
+      ],
+      "limitations": [
+        "Higher cost than engineered alternatives",
+        "Prone to expansion and contraction with humidity changes",
+        "Requires climate-controlled environments for best longevity",
+        "Heavier than engineered boards"
+      ],
+      "priceLevel": "Premium",
+      "durability": "Very High",
+      "maintenance": "Medium",
+      "finish": "Oil, Wax, Lacquer, Stain, Polyurethane",
+      "features": [
+        "Authentic Grain",
+        "Refinishable",
+        "Heirloom Quality",
+        "Strong"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Office"
+      ]
+    },
+    {
+      "id": "wood-5",
+      "name": "Particle Board",
+      "category": "wood",
+      "image": "https://images.unsplash.com/photo-1601662528567-526cd06f6582?auto=format&fit=crop&w=800&q=80",
+      "description": "A low-cost engineered wood panel made from compressed wood chips, sawdust, and resin binders. Widely used in flat-pack and ready-to-assemble furniture, particle board is the most economical substrate for interior cabinetry.",
+      "bestFor": [
+        "Modular Kitchen Boxes",
+        "Wardrobe Carcasses",
+        "Office Furniture",
+        "Budget Shelving"
+      ],
+      "advantages": [
+        "Lowest cost among all wood-based panel products",
+        "Flat and smooth surface when laminated",
+        "Wide availability in standard modular sizes",
+        "Good for flat interior applications without heavy loads"
+      ],
+      "limitations": [
+        "Low structural strength — sags under heavy loads",
+        "Very poor water resistance — swells rapidly when wet",
+        "Weak screw-holding — especially at edges",
+        "Short lifespan compared to plywood or solid wood",
+        "Not recommended for kitchen bases near sink areas"
+      ],
+      "priceLevel": "Budget",
+      "durability": "Standard",
+      "maintenance": "Low",
+      "finish": "Laminate, Melamine, Foil",
+      "features": [
+        "Budget Friendly",
+        "Flat Surface",
+        "Modular Use",
+        "Lightweight"
+      ],
+      "rooms": [
+        "Bedroom",
+        "Office"
+      ]
+    },
+    {
+      "id": "glass-1",
+      "name": "Tempered Glass",
+      "category": "glass",
+      "image": "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
+      "description": "Thermally processed safety glass that is four to five times stronger than ordinary glass. When broken, tempered glass fractures into small rounded granules rather than sharp shards, making it the standard for safety-critical interior applications.",
+      "bestFor": [
+        "Shower Enclosures",
+        "Glass Partitions",
+        "Balustrades",
+        "Table Tops",
+        "Doors"
+      ],
+      "advantages": [
+        "Four to five times stronger than standard float glass",
+        "Safety-compliant — shatters into blunt granules, not sharp shards",
+        "Heat-resistant up to 250°C",
+        "Scratch-resistant and hygienic surface",
+        "Available in a wide range of thicknesses and tints"
+      ],
+      "limitations": [
+        "Cannot be cut or drilled after tempering — sizes must be pre-ordered",
+        "Higher cost than standard clear glass",
+        "Risk of spontaneous breakage if nickel sulphide inclusions are present",
+        "Not suitable for very large, unsupported spans"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "Very High",
+      "maintenance": "Low",
+      "finish": "Clear, Tinted, Frosted, Printed",
+      "features": [
+        "Safety Certified",
+        "Heat Resistant",
+        "Scratch Resistant",
+        "Strong"
+      ],
+      "rooms": [
+        "Bathroom",
+        "Office",
+        "Living Room"
+      ]
+    },
+    {
+      "id": "glass-2",
+      "name": "Laminated Glass",
+      "category": "glass",
+      "image": "https://images.unsplash.com/photo-1504297050568-910d24c426d3?auto=format&fit=crop&w=800&q=80",
+      "description": "Two or more glass panes bonded with a PVB or EVA interlayer that holds fragments together upon impact. Laminated glass delivers superior acoustic insulation, UV protection, and the highest level of safety and security.",
+      "bestFor": [
+        "Skylights",
+        "Overhead Glass",
+        "High-Security Partitions",
+        "Acoustic Walls",
+        "Stair Railings"
+      ],
+      "advantages": [
+        "Remains intact even when shattered — fragments bonded to interlayer",
+        "Excellent acoustic damping — reduces sound transmission significantly",
+        "Blocks up to 99% of UV radiation — protects furnishings and flooring",
+        "Available with privacy, coloured, or digital print interlayers",
+        "Highest security rating — required for safety glazing overhead"
+      ],
+      "limitations": [
+        "More expensive than tempered glass of comparable thickness",
+        "Heavier — requires stronger frame support",
+        "Interlayer can yellow slightly over decades of direct sunlight",
+        "Requires specialist fabrication and installation"
+      ],
+      "priceLevel": "Premium",
+      "durability": "Very High",
+      "maintenance": "Low",
+      "finish": "Clear, Satin, Coloured Interlayer",
+      "features": [
+        "UV Protection",
+        "Acoustic Insulation",
+        "Security Glass",
+        "Fragment Safe"
+      ],
+      "rooms": [
+        "Living Room",
+        "Office",
+        "Bathroom"
+      ]
+    },
+    {
+      "id": "glass-3",
+      "name": "Frosted Glass",
+      "category": "glass",
+      "image": "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=800&q=80",
+      "description": "Glass treated with acid etching or sandblasting to create a diffused, translucent surface that transmits light while obscuring direct visibility. Frosted glass is the ideal choice when privacy and soft, glare-free light are both required.",
+      "bestFor": [
+        "Bathroom Partitions",
+        "Office Cubicle Screens",
+        "Cabinet Door Inserts",
+        "Bedroom Doors",
+        "Corridor Screens"
+      ],
+      "advantages": [
+        "Provides privacy while maintaining natural light transmission",
+        "Soft, diffused light reduces glare without needing blinds",
+        "Elegant, contemporary appearance in both modern and classic interiors",
+        "Available in partial or full-panel frosting patterns",
+        "Easily combined with clear glass panels for design flexibility"
+      ],
+      "limitations": [
+        "Frosted surface traps fingerprints and water marks more visibly",
+        "Requires regular cleaning with specialist glass cleaners",
+        "Not as structurally distinct as tempered — usually paired with it",
+        "Custom patterns add cost and fabrication lead time"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "High",
+      "maintenance": "Medium",
+      "finish": "Sandblasted, Acid Etched, Film Applied",
+      "features": [
+        "Privacy Glass",
+        "Light Diffusing",
+        "Glare Free",
+        "Elegant Look"
+      ],
+      "rooms": [
+        "Bathroom",
+        "Office",
+        "Bedroom"
+      ]
+    },
+    {
+      "id": "glass-4",
+      "name": "Clear Float Glass",
+      "category": "glass",
+      "image": "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=800&q=80",
+      "description": "Standard transparent flat glass produced by floating molten glass on a bed of molten tin, yielding a perfectly flat, optically clear surface. Clear glass is the foundational glazing material used across windows, furniture, and display cases.",
+      "bestFor": [
+        "Windows",
+        "Frameless Shower Screens",
+        "Display Cabinets",
+        "Coffee Table Tops",
+        "Mirrors"
+      ],
+      "advantages": [
+        "Maximum optical clarity and transparency",
+        "Cost-effective and widely available in all sizes",
+        "Excellent base for further processing — cutting, tempering, coating",
+        "Neutral appearance suits all interior design styles",
+        "Easy to clean and maintain"
+      ],
+      "limitations": [
+        "Standard float glass is not safety-rated — must be tempered for structural use",
+        "Offers no inherent acoustic or UV insulation",
+        "Fragile compared to processed safety glasses",
+        "Edges require polishing or grinding when visible"
+      ],
+      "priceLevel": "Budget",
+      "durability": "Standard",
+      "maintenance": "Low",
+      "finish": "Polished, Cut, Bevelled",
+      "features": [
+        "Optically Clear",
+        "Cost Effective",
+        "Versatile",
+        "Easy to Clean"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Kitchen",
+        "Office"
+      ]
+    },
+    {
+      "id": "glass-5",
+      "name": "Tinted Glass",
+      "category": "glass",
+      "image": "https://images.unsplash.com/photo-1509641498745-13c26dc1ad89?auto=format&fit=crop&w=800&q=80",
+      "description": "Glass manufactured with metallic oxides embedded throughout its body to absorb solar radiation and reduce glare. Tinted glass reduces heat gain while providing a distinctive coloured aesthetic — available in bronze, grey, blue, green, and charcoal tones.",
+      "bestFor": [
+        "Large Windows",
+        "Glass Facades",
+        "Office Partitions",
+        "Decorative Panels",
+        "Conservatories"
+      ],
+      "advantages": [
+        "Reduces solar heat gain — lowers indoor temperature in summer",
+        "Cuts glare without blocking natural light completely",
+        "Adds a premium tonal aesthetic to large glazed surfaces",
+        "Provides a degree of privacy from exterior views in daylight",
+        "Available as float, tempered, or laminated for maximum flexibility"
+      ],
+      "limitations": [
+        "Reduces natural light transmission compared to clear glass",
+        "Colour is permanent — cannot be changed once installed",
+        "Higher cost than clear float glass of the same thickness",
+        "Must be processed carefully to avoid thermal stress cracking"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "High",
+      "maintenance": "Low",
+      "finish": "Bronze, Grey, Blue, Green, Charcoal",
+      "features": [
+        "Solar Control",
+        "Glare Reduction",
+        "Aesthetic Tones",
+        "Privacy"
+      ],
+      "rooms": [
+        "Living Room",
+        "Office",
+        "Bathroom"
+      ]
+    },
+    {
+      "id": "paint-1",
+      "name": "Matte Finish",
+      "category": "paint",
+      "image": "https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=800&q=80",
+      "description": "A non-reflective, flat paint finish that absorbs light rather than reflecting it. Matte paints create a calm, velvety surface that makes colours appear rich and deep — ideal for feature walls and rooms where a cocooning effect is desired.",
+      "bestFor": [
+        "Bedroom Feature Walls",
+        "Living Room Accent Walls",
+        "Ceilings",
+        "Low-Traffic Areas",
+        "Hallways"
+      ],
+      "advantages": [
+        "Hides surface imperfections and wall irregularities effectively",
+        "Rich, saturated colour depth — colours appear most true to chip",
+        "Elegant, non-reflective surface creates warmth and intimacy",
+        "Excellent for ceilings — eliminates glare from light fittings",
+        "Easier touch-up capability than gloss finishes"
+      ],
+      "limitations": [
+        "Not washable — marks and stains are difficult to remove",
+        "Not suitable for kitchens, bathrooms, or high-moisture areas",
+        "Prone to marks from finger prints and accidental scuffs",
+        "Low durability in high-traffic corridors or hallways"
+      ],
+      "priceLevel": "Budget",
+      "durability": "Standard",
+      "maintenance": "Medium",
+      "finish": "Flat / No Sheen",
+      "features": [
+        "Hides Imperfections",
+        "Rich Colour",
+        "Non-Reflective",
+        "Warm Appearance"
+      ],
+      "rooms": [
+        "Bedroom",
+        "Living Room",
+        "Office"
+      ]
+    },
+    {
+      "id": "paint-2",
+      "name": "Gloss Finish",
+      "category": "paint",
+      "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
+      "description": "A highly reflective paint finish with a shiny, almost mirror-like surface. Gloss paint is the most durable finish and is highly resistant to moisture, staining, and abrasion — making it the preferred choice for woodwork, trim, and wet areas.",
+      "bestFor": [
+        "Kitchen Cabinets",
+        "Bathroom Walls",
+        "Trim & Skirting Boards",
+        "Doors",
+        "Feature Furniture"
+      ],
+      "advantages": [
+        "Highly durable — resists moisture, grease, and scrubbing",
+        "Easy to wipe clean — ideal for kitchens and bathrooms",
+        "Reflective surface helps brighten dark rooms",
+        "Excellent adhesion and long-term colour retention",
+        "Highly resistant to chipping on door frames and trim"
+      ],
+      "limitations": [
+        "Reveals every surface imperfection and brush mark",
+        "Requires thorough surface preparation and sanding",
+        "Can look clinical or cold in residential living spaces if overused",
+        "Longer drying time between coats",
+        "Strong VOC odour during application — requires ventilation"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "Very High",
+      "maintenance": "Low",
+      "finish": "High Gloss Sheen",
+      "features": [
+        "Washable",
+        "Moisture Resistant",
+        "Reflective",
+        "Durable"
+      ],
+      "rooms": [
+        "Kitchen",
+        "Bathroom",
+        "Living Room"
+      ]
+    },
+    {
+      "id": "paint-3",
+      "name": "Satin Finish",
+      "category": "paint",
+      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+      "description": "A mid-sheen paint finish that strikes the perfect balance between the deep richness of matte and the practicality of gloss. Satin finish offers a soft, pearl-like lustre — durable enough for everyday rooms without appearing overly shiny.",
+      "bestFor": [
+        "Living Rooms",
+        "Dining Areas",
+        "Children's Rooms",
+        "Hallways",
+        "Master Bedrooms"
+      ],
+      "advantages": [
+        "Balances aesthetics and durability — the most versatile finish",
+        "Easier to clean than matte without the harshness of gloss",
+        "Subtle sheen adds depth and visual interest to walls",
+        "Good moisture resistance for kitchens and bathrooms",
+        "Hides minor surface imperfections better than gloss"
+      ],
+      "limitations": [
+        "Brush and roller marks may be visible in raking light",
+        "Touch-up patches can be slightly noticeable if paint ages",
+        "Not as easy to clean as full gloss in very greasy areas"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "High",
+      "maintenance": "Low",
+      "finish": "Pearl / Soft Sheen",
+      "features": [
+        "Versatile",
+        "Semi-Washable",
+        "Subtle Sheen",
+        "Balanced Look"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Kitchen",
+        "Office"
+      ]
+    },
+    {
+      "id": "paint-4",
+      "name": "Textured Paint",
+      "category": "paint",
+      "image": "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80",
+      "description": "A decorative wall finish containing additives such as sand, aggregate, or fibres that create a three-dimensional tactile surface. Textured paint adds architectural character and can transform a plain wall into a feature surface.",
+      "bestFor": [
+        "Feature Accent Walls",
+        "Exterior Facades",
+        "Living Room Focal Walls",
+        "Office Reception Areas"
+      ],
+      "advantages": [
+        "Adds depth and architectural interest without expensive wall cladding",
+        "Excellent at concealing surface cracks and uneven plaster",
+        "More durable than standard flat paint on feature walls",
+        "Wide variety of patterns — sand, trowel, stipple, and spray",
+        "Excellent for modern or industrial aesthetic interiors"
+      ],
+      "limitations": [
+        "Difficult to repaint — texture traps old paint layers",
+        "Cleaning is more complex — dust and grime accumulate in texture",
+        "Requires skilled application for a uniform premium result",
+        "Hard to remove completely once applied",
+        "Not suitable for all room types or design styles"
+      ],
+      "priceLevel": "Mid Range",
+      "durability": "High",
+      "maintenance": "Medium",
+      "finish": "Sand, Trowel, Stipple, Spray Texture",
+      "features": [
+        "3D Surface",
+        "Hides Cracks",
+        "Decorative",
+        "Architectural Character"
+      ],
+      "rooms": [
+        "Living Room",
+        "Office",
+        "Bedroom"
+      ]
+    },
+    {
+      "id": "paint-5",
+      "name": "Emulsion Paint",
+      "category": "paint",
+      "image": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80",
+      "description": "A water-based interior paint in which pigments are suspended in a water-and-polymer emulsion. The most commonly used interior paint type, available in matt, soft sheen, and silk finishes — fast-drying, low-odour, and suitable for all standard interior surfaces.",
+      "bestFor": [
+        "General Interior Walls",
+        "Ceilings",
+        "All Rooms",
+        "Rental Properties",
+        "Large Surface Areas"
+      ],
+      "advantages": [
+        "Fastest drying among paint types — recoat in 2–4 hours",
+        "Low odour — safe for occupied residential spaces",
+        "Easy clean-up with water — no solvents required",
+        "Widely available and most cost-effective per litre",
+        "Available in thousands of colours via tinting systems"
+      ],
+      "limitations": [
+        "Less durable than oil-based paints in very high-traffic areas",
+        "Standard emulsion not recommended for surfaces prone to condensation",
+        "May require 2–3 coats for full opacity on dark or stained surfaces",
+        "Latex formulations can feel slightly rubbery when applied in cold weather"
+      ],
+      "priceLevel": "Budget",
+      "durability": "Standard",
+      "maintenance": "Medium",
+      "finish": "Matt, Soft Sheen, Silk",
+      "features": [
+        "Fast Drying",
+        "Low Odour",
+        "Water Based",
+        "Easy Application"
+      ],
+      "rooms": [
+        "Living Room",
+        "Bedroom",
+        "Kitchen",
+        "Bathroom",
+        "Office"
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "Tsu9e1UnBNM",
+      "bookingId": "IS-2026-TEST-9999",
+      "companyId": "1",
+      "companyName": "Studio Oak",
+      "design": "Living Room",
+      "materials": [
+        "Oak Veneer",
+        "Clear Glass"
+      ],
+      "propertyType": "Villa",
+      "projectType": "Full Interior",
+      "budget": "₹10–20 Lakhs",
+      "city": "Chennai",
+      "description": "Test booking vision description",
+      "preferredDate": "2026-09-01",
+      "preferredTime": "10:00 AM",
+      "customerName": "Test Customer",
+      "email": "test@example.com",
+      "phone": "9876543210",
+      "status": "Confirmed",
+      "createdAt": "2026-08-26T06:06:41.657Z"
+    }
+  ],
+  "reviews": [],
+  "wishlist": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}

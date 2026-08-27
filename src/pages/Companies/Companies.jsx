@@ -1,7 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import { companiesList, allDesignersList } from '../../data/companiesData';
+import { allDesignersList } from '../../data/companiesData';
+import { getCompanies } from '../../services/api';
 import { useCompare } from '../../hooks/useCompare';
 import CompanyCard from '../../components/CompanyCard/CompanyCard';
 import DesignerCard from '../../components/DesignerCard/DesignerCard';
@@ -19,9 +20,32 @@ const DEFAULT_FILTERS = {
 };
 
 function Companies({ defaultView = 'companies' }) {
+  const [companies, setCompanies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [viewMode, setViewMode] = useState(defaultView); // 'companies' | 'designers'
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    getCompanies()
+      .then((data) => {
+        if (isMounted) {
+          setCompanies(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load design studios. Please try again.');
+          setLoading(false);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const { compareIds, isInCompare, toggleCompare, removeFromCompare, clearCompare, canAddMore } = useCompare();
 
@@ -33,7 +57,7 @@ function Companies({ defaultView = 'companies' }) {
 
   // ── Apply company filters ──────────────────────────────────────────────────
   const filteredCompanies = useMemo(() => {
-    let list = [...companiesList];
+    let list = [...companies];
 
     if (filters.search) {
       const q = filters.search.toLowerCase();
@@ -75,7 +99,7 @@ function Companies({ defaultView = 'companies' }) {
     });
 
     return list;
-  }, [filters]);
+  }, [filters, companies]);
 
   // ── Apply designer filters ─────────────────────────────────────────────────
   const filteredDesigners = useMemo(() => {
@@ -195,7 +219,7 @@ function Companies({ defaultView = 'companies' }) {
             <div className="col-lg-4">
               <div className="companies-stats-bar d-flex gap-4 justify-content-lg-end">
                 <div className="text-center">
-                  <span className="d-block stat-big-num">{companiesList.length}+</span>
+                  <span className="d-block stat-big-num">{companies.length}+</span>
                   <span className="stat-big-label">Verified Studios</span>
                 </div>
                 <div className="text-center">
@@ -225,7 +249,7 @@ function Companies({ defaultView = 'companies' }) {
                 <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" strokeWidth="2"/>
               </svg>
               Design Studios & Firms
-              <span className="view-tab-count">{companiesList.length}</span>
+              <span className="view-tab-count">{companies.length}</span>
             </button>
             <button
               type="button"
@@ -327,7 +351,19 @@ function Companies({ defaultView = 'companies' }) {
               )}
 
               {/* Results */}
-              {hasResults ? (
+              {viewMode === 'companies' && loading ? (
+                <div className="text-center py-5">
+                  <div className="spinner-border text-accent mb-3" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                  </div>
+                  <p className="text-muted">Loading design studios...</p>
+                </div>
+              ) : viewMode === 'companies' && error ? (
+                <div className="alert alert-danger text-center py-4" role="alert">
+                  <h4 className="alert-heading text-serif fw-bold mb-2">Unavailable</h4>
+                  <p className="mb-0">{error}</p>
+                </div>
+              ) : hasResults ? (
                 <div className="row g-4">
                   {viewMode === 'companies'
                     ? filteredCompanies.map((company) => (
@@ -376,6 +412,7 @@ function Companies({ defaultView = 'companies' }) {
         compareIds={compareIds}
         onRemove={removeFromCompare}
         onClear={clearCompare}
+        companies={companies}
       />
     </div>
   );

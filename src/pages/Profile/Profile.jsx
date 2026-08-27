@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { designsData } from '../../data/designs';
+import { getBookings, updateUser } from '../../services/api';
+import { useWishlist } from '../../hooks/useWishlist';
 import DesignCard from '../../components/DesignCard/DesignCard';
 import './Profile.css';
 
@@ -25,6 +27,8 @@ function Profile() {
   // Wishlist state
   const [savedDesigns, setSavedDesigns] = useState([]);
 
+  const { wishlist, loading: wishlistLoading } = useWishlist();
+
   useEffect(() => {
     // 12. PROTECTED PROFILE check
     const userRaw = localStorage.getItem('interiorspace_current_user');
@@ -35,44 +39,35 @@ function Profile() {
 
     const user = JSON.parse(userRaw);
     setCurrentUser(user);
-    setEditForm({ fullName: user.fullName || '', phone: user.phone || '' });
+    setEditForm({ fullName: user.fullName || user.name || '', phone: user.phone || '' });
 
     // Load bookings
     loadUserBookings(user);
-
-    // Load wishlist
-    loadUserWishlist();
   }, [navigate]);
 
+  useEffect(() => {
+    if (currentUser) {
+      const matched = wishlist
+        .map((designId) => designsData.find((d) => Number(d.id) === Number(designId)))
+        .filter(Boolean);
+      setSavedDesigns(matched);
+    }
+  }, [wishlist, currentUser]);
+
   const loadUserBookings = (user) => {
-    try {
-      const rawBookings = localStorage.getItem('interiorspace_bookings');
-      if (rawBookings) {
-        const parsed = JSON.parse(rawBookings);
-        // Show bookings matching email or phone
-        const filtered = parsed.filter(
+    getBookings()
+      .then((data) => {
+        // Show bookings matching email or userId
+        const filtered = data.filter(
           (b) =>
             (b.email && b.email.toLowerCase() === user.email.toLowerCase()) ||
-            (b.phone && b.phone.replace(/[\s-()]/g, '') === user.phone.replace(/[\s-()]/g, ''))
+            (b.userId && String(b.userId) === String(user.id))
         );
         setBookings(filtered);
-      }
-    } catch (e) {
-      console.error('Error loading bookings:', e);
-    }
-  };
-
-  const loadUserWishlist = () => {
-    try {
-      const rawWishlist = localStorage.getItem('interiorspace_wishlist');
-      if (rawWishlist) {
-        const ids = JSON.parse(rawWishlist).map(Number);
-        const matched = designsData.filter((d) => ids.includes(Number(d.id)));
-        setSavedDesigns(matched);
-      }
-    } catch (e) {
-      console.error('Error loading wishlist:', e);
-    }
+      })
+      .catch((err) => {
+        console.error('Error loading bookings:', err);
+      });
   };
 
   const getMonogram = (name) => {
@@ -106,35 +101,31 @@ function Profile() {
       return;
     }
 
-    try {
-      // Load and update registered records
-      const usersRaw = localStorage.getItem('interiorspace_users');
-      const users = usersRaw ? JSON.parse(usersRaw) : [];
-      const updatedUsers = users.map((u) => {
-        if (u.email.toLowerCase() === currentUser.email.toLowerCase()) {
-          return { ...u, fullName: editForm.fullName.trim(), phone: editForm.phone.trim() };
-        }
-        return u;
+    const updates = {
+      name: editForm.fullName.trim(),
+      fullName: editForm.fullName.trim(), // keep both for backward compatibility
+      phone: editForm.phone.trim()
+    };
+
+    updateUser(currentUser.id, updates)
+      .then((updatedUser) => {
+        // Update current user in local state and localStorage
+        const updatedCurrentUser = {
+          ...currentUser,
+          ...updatedUser
+        };
+
+        localStorage.setItem('interiorspace_current_user', JSON.stringify(updatedCurrentUser));
+        setCurrentUser(updatedCurrentUser);
+        setIsEditing(false);
+
+        // Trigger auth change to refresh names in navbar
+        window.dispatchEvent(new Event('auth_change'));
+      })
+      .catch((err) => {
+        console.error('Error saving profile editing:', err);
+        setEditError('Something went wrong. Please try again.');
       });
-
-      // Update current user
-      const updatedCurrentUser = {
-        ...currentUser,
-        fullName: editForm.fullName.trim(),
-        phone: editForm.phone.trim(),
-      };
-
-      localStorage.setItem('interiorspace_users', JSON.stringify(updatedUsers));
-      localStorage.setItem('interiorspace_current_user', JSON.stringify(updatedCurrentUser));
-      setCurrentUser(updatedCurrentUser);
-      setIsEditing(false);
-
-      // Trigger auth change to refresh names in navbar
-      window.dispatchEvent(new Event('auth_change'));
-    } catch (err) {
-      console.error('Error saving profile editing:', err);
-      setEditError('Failed to save profile changes.');
-    }
   };
 
   const handleCancelEdit = () => {

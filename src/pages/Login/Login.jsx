@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { loginUser } from '../../services/api';
 import './Login.css';
 
 function Login() {
@@ -42,34 +43,27 @@ function Login() {
 
     if (!validate()) return;
 
-    try {
-      const existingUsersRaw = localStorage.getItem('interiorspace_users');
-      const users = existingUsersRaw ? JSON.parse(existingUsersRaw) : [];
+    loginUser(formData.email.trim(), formData.password)
+      .then((users) => {
+        if (!users || users.length === 0) {
+          setGeneralError('Invalid email or password.');
+          return;
+        }
 
-      // Look up account matching credentials
-      const foundUser = users.find(
-        (u) =>
-          u.email.toLowerCase() === formData.email.trim().toLowerCase() &&
-          u.password === formData.password
-      );
+        // Successful login
+        const foundUser = users[0];
+        localStorage.setItem('interiorspace_current_user', JSON.stringify(foundUser));
 
-      if (!foundUser) {
-        setGeneralError('Invalid email or password.');
-        return;
-      }
+        // Notify Navbar & siblings
+        window.dispatchEvent(new Event('auth_change'));
 
-      // Successful login
-      localStorage.setItem('interiorspace_current_user', JSON.stringify(foundUser));
-
-      // Notify Navbar & siblings
-      window.dispatchEvent(new Event('auth_change'));
-
-      // Redirect to profile
-      navigate('/profile');
-    } catch (err) {
-      console.error('Login error:', err);
-      setGeneralError('An unexpected error occurred. Please try again.');
-    }
+        // Redirect to profile
+        navigate('/profile');
+      })
+      .catch((err) => {
+        console.error('Login error:', err);
+        setGeneralError('Something went wrong. Please try again.');
+      });
   };
 
   return (

@@ -1,6 +1,7 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CATEGORIES, getMaterialsByCategory } from '../../data/materials';
+import { CATEGORIES } from '../../data/materials';
+import { getMaterialsByCategory } from '../../services/api';
 import { useMaterialPreferences } from '../../hooks/useMaterialPreferences';
 import MaterialCard from '../../components/MaterialCard/MaterialCard';
 import MaterialFilters from '../../components/MaterialFilters/MaterialFilters';
@@ -34,13 +35,44 @@ function MaterialCategory() {
   const catData = CATEGORIES[category];
   const catMeta = CATEGORY_META[category];
 
+  const [materials, setMaterials] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [compareIds, setCompareIds] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [prevCategory, setPrevCategory] = useState(category);
 
   const { preferences, isSelected, selectMaterial, removeMaterial, clearAll } = useMaterialPreferences();
-  const materials = getMaterialsByCategory(category);
+
+  if (category !== prevCategory) {
+    setPrevCategory(category);
+    setLoading(true);
+    setError(null);
+    setMaterials([]);
+    setCompareIds([]);
+    setSearch('');
+    setFilters(DEFAULT_FILTERS);
+  }
+
+  useEffect(() => {
+    let isMounted = true;
+    getMaterialsByCategory(category)
+      .then((data) => {
+        if (isMounted) {
+          setMaterials(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load materials.');
+          setLoading(false);
+        }
+      });
+    return () => { isMounted = false; };
+  }, [category]);
 
   if (!catData) {
     return (
@@ -206,7 +238,19 @@ function MaterialCategory() {
                 </div>
               )}
 
-              {filtered.length > 0 ? (
+              {loading ? (
+                <div className="text-center py-5 w-100">
+                  <div className="spinner-border text-accent mb-3" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                  </div>
+                  <p className="text-muted">Loading materials...</p>
+                </div>
+              ) : error ? (
+                <div className="alert alert-danger text-center py-4 w-100" role="alert">
+                  <h4 className="alert-heading text-serif fw-bold mb-2">Unavailable</h4>
+                  <p className="mb-0">{error}</p>
+                </div>
+              ) : filtered.length > 0 ? (
                 <div className="row g-4">
                   {filtered.map((mat) => (
                     <div key={mat.id} className="col-12 col-md-6 col-xl-4 d-flex">
@@ -243,6 +287,7 @@ function MaterialCategory() {
                     onRemove={(id) => setCompareIds((prev) => prev.filter((i) => i !== id))}
                     onClear={() => setCompareIds([])}
                     category={category}
+                    materials={materials}
                   />
                 </div>
               )}

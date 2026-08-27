@@ -1,23 +1,54 @@
+import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { getBooking } from '../../services/api';
 import './BookingConfirmation.css';
 
 function BookingConfirmation() {
   const [searchParams] = useSearchParams();
   const bookingId = searchParams.get('id');
 
-  // Load the booking details from localStorage
-  let booking = null;
-  try {
-    const raw = localStorage.getItem('interiorspace_bookings');
-    if (raw) {
-      const bookings = JSON.parse(raw);
-      booking = bookings.find((b) => b.id === bookingId) || bookings[0];
+  const [booking, setBooking] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (!bookingId) {
+      setLoading(false);
+      return;
     }
-  } catch (e) {
-    console.error('Error reading booking confirmation:', e);
+    let isMounted = true;
+    getBooking(bookingId)
+      .then((data) => {
+        if (isMounted) {
+          setBooking(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          setError(err.message || 'Failed to load booking details.');
+          setLoading(false);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [bookingId]);
+
+  if (loading) {
+    return (
+      <div className="bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '65vh' }}>
+        <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
+          <div className="spinner-border text-accent mb-3" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="text-muted">Loading confirmation details...</p>
+        </div>
+      </div>
+    );
   }
 
-  if (!booking) {
+  if (error || !booking) {
     return (
       <div className="bg-warm d-flex align-items-center justify-content-center py-5" style={{ minHeight: '65vh' }}>
         <div className="text-center container py-5" style={{ maxWidth: '540px' }}>
@@ -26,7 +57,7 @@ function BookingConfirmation() {
           </span>
           <h1 className="h2 text-serif fw-bold text-main mb-3">No Booking Found</h1>
           <p className="text-muted mb-4 lead" style={{ fontSize: '1rem' }}>
-            We could not retrieve any active booking details.
+            {error || 'We could not retrieve any active booking details.'}
           </p>
           <Link to="/" className="btn btn-luxury">
             Go to Home
@@ -50,13 +81,13 @@ function BookingConfirmation() {
           </div>
 
           <span className="text-uppercase text-accent letter-spacing-widest fs-7 fw-bold d-block mb-1">
-            Status: Confirmed
+            Status: {booking.status || 'Confirmed'}
           </span>
           <h1 className="h3 text-serif text-main fw-bold mb-4">Consultation Booked Successfully</h1>
 
           {/* Booking Summary Box */}
           <div className="booking-id-tag font-heading fw-bold py-2 px-4 rounded mb-4 d-inline-block">
-            Booking ID: {booking.id}
+            Booking ID: {booking.bookingId || booking.id}
           </div>
 
           <div className="booking-details-box text-start p-4 rounded border bg-warm mb-5">
@@ -68,7 +99,7 @@ function BookingConfirmation() {
               <div className="col-sm-8 text-main fw-bold">{booking.companyName}</div>
 
               <div className="col-sm-4 text-muted fw-semibold">SPACE CATEGORY:</div>
-              <div className="col-sm-8 text-main">{booking.designCategory}</div>
+              <div className="col-sm-8 text-main">{booking.design || booking.designCategory}</div>
 
               <div className="col-sm-4 text-muted fw-semibold">MATERIALS:</div>
               <div className="col-sm-8 text-main">
@@ -78,10 +109,12 @@ function BookingConfirmation() {
               </div>
 
               <div className="col-sm-4 text-muted fw-semibold">SCHEDULE:</div>
-              <div className="col-sm-8 text-accent fw-bold">{booking.date} &bull; {booking.time}</div>
+              <div className="col-sm-8 text-accent fw-bold">
+                {booking.preferredDate || booking.date} &bull; {booking.preferredTime || booking.time}
+              </div>
 
               <div className="col-sm-4 text-muted fw-semibold">CUSTOMER NAME:</div>
-              <div className="col-sm-8 text-main">{booking.fullName}</div>
+              <div className="col-sm-8 text-main">{booking.customerName || booking.fullName}</div>
             </div>
           </div>
 

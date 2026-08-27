@@ -1088,31 +1088,7 @@
       ]
     }
   ],
-  "bookings": [
-    {
-      "id": "Tsu9e1UnBNM",
-      "bookingId": "IS-2026-TEST-9999",
-      "companyId": "1",
-      "companyName": "Studio Oak",
-      "design": "Living Room",
-      "materials": [
-        "Oak Veneer",
-        "Clear Glass"
-      ],
-      "propertyType": "Villa",
-      "projectType": "Full Interior",
-      "budget": "₹10–20 Lakhs",
-      "city": "Chennai",
-      "description": "Test booking vision description",
-      "preferredDate": "2026-09-01",
-      "preferredTime": "10:00 AM",
-      "customerName": "Test Customer",
-      "email": "test@example.com",
-      "phone": "9876543210",
-      "status": "Confirmed",
-      "createdAt": "2026-08-26T06:06:41.657Z"
-    }
-  ],
+  "bookings": [],
   "reviews": [],
   "wishlist": [],
   "$schema": "./node_modules/json-server/schema.json"

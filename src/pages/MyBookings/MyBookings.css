@@ -1,18 +1,422 @@
-/* Bookings Dashboard Styles */
-
-.bookings-dashboard-page {
-  min-height: 80vh;
-  background-color: var(--bg-primary);
+/* ============================================================
+   MyBookings - Client Consultation Portal Styling
+   ============================================================ */
+.bookings-portal-page {
+  background-color: var(--bg-warm, #faf7f2);
+  min-height: 85vh;
+  color: var(--text-main, #1a1a1a);
 }
 
-.bg-success-light {
-  background-color: rgba(40, 167, 69, 0.1);
+/* ─── 1. Portal Hero Section with Interior Background ────────── */
+.portal-hero-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid rgba(181, 138, 85, 0.25);
 }
 
-.text-success {
-  color: #28a745 !important;
+.portal-hero-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-.card-luxury {
-  border-color: rgba(181, 138, 85, 0.12) !important;
+.portal-hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.0) contrast(1.05);
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-hero-section:hover .portal-hero-bg-img {
+  transform: scale(1.04);
+}
+
+.portal-hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.32) 0%,
+    rgba(14, 15, 18, 0.42) 50%,
+    rgba(14, 15, 18, 0.58) 100%
+  );
+  pointer-events: none;
+}
+
+.portal-hero-glass-card {
+  background: rgba(18, 18, 22, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(243, 194, 120, 0.15);
+}
+
+.portal-eyebrow-pill {
+  display: inline-block;
+  color: #f3c278;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.portal-hero-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.2;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+}
+
+.portal-hero-subtitle {
+  color: #eae7df;
+  font-size: 1.05rem;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+/* ─── 2. Client Stats Summary Strip ─────────────────────────── */
+.portal-stats-section {
+  position: relative;
+  margin-top: -30px;
+  z-index: 10;
+}
+
+.portal-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(181, 138, 85, 0.3);
+  border-radius: 16px;
+  padding: 1.4rem 2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.portal-stat-pill {
+  text-align: center;
+  flex: 1 1 180px;
+}
+
+.stat-pill-num {
+  display: block;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-main, #1a1a1a);
+  line-height: 1.1;
+}
+
+.text-success-gold {
+  color: #1f8b4d !important;
+}
+
+.stat-pill-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.stat-pill-badge {
+  display: inline-block;
+  background: rgba(181, 138, 85, 0.12);
+  color: var(--color-accent, #b58a55);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+}
+
+.portal-stat-divider {
+  width: 1px;
+  height: 38px;
+  background: rgba(181, 138, 85, 0.2);
+}
+
+/* ─── 3. Booking Luxury Card Styling ────────────────────────── */
+.booking-luxury-card {
+  background: #ffffff;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.35s ease;
+}
+
+.booking-luxury-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(181, 138, 85, 0.55);
+  box-shadow: 0 18px 42px rgba(181, 138, 85, 0.14);
+}
+
+.booking-card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  background: var(--bg-warm, #faf7f2);
+  border-bottom: 1px solid rgba(181, 138, 85, 0.15);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.booking-studio-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(181, 138, 85, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+}
+
+.booking-studio-title {
+  color: var(--text-main, #1a1a1a);
+}
+
+.badge-verified-tiny {
+  background: rgba(40, 167, 69, 0.12);
+  color: #28a745;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(40, 167, 69, 0.25);
+}
+
+.booking-location-text {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Status Chips */
+.booking-status-chip {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+}
+
+.status-confirmed {
+  background: rgba(31, 139, 77, 0.12);
+  color: #1a7a42;
+  border: 1px solid rgba(31, 139, 77, 0.3);
+}
+
+.status-in-progress {
+  background: rgba(230, 138, 0, 0.12);
+  color: #b36b00;
+  border: 1px solid rgba(230, 138, 0, 0.3);
+}
+
+.status-completed {
+  background: rgba(0, 102, 204, 0.12);
+  color: #0066cc;
+  border: 1px solid rgba(0, 102, 204, 0.3);
+}
+
+.status-cancelled {
+  background: rgba(220, 53, 69, 0.12);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.btn-booking-cancel {
+  background: transparent;
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  color: #dc3545;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-booking-cancel:hover {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+.btn-booking-delete {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #888;
+  font-size: 0.82rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-booking-delete:hover {
+  background: #dc3545;
+  color: #ffffff;
+  border-color: #dc3545;
+}
+
+/* Card Body */
+.booking-card-body {
+  padding: 24px 26px;
+}
+
+.booking-info-box {
+  background: var(--bg-warm, #faf7f2);
+  border: 1px solid rgba(181, 138, 85, 0.15);
+  border-radius: 12px;
+  padding: 14px 16px;
+  height: 100%;
+}
+
+.info-box-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent, #b58a55);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.info-box-val {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--text-main, #1a1a1a);
+  margin-bottom: 2px;
+}
+
+.info-box-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.booking-materials-wrap {
+  background: #ffffff;
+  border: 1px dashed rgba(181, 138, 85, 0.35);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.booking-material-chip {
+  background: rgba(181, 138, 85, 0.1);
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  color: var(--text-main, #1a1a1a);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.booking-desc-wrap {
+  background: #fdfbf8;
+  border-left: 3px solid var(--color-accent, #b58a55);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+}
+
+.booking-desc-text {
+  font-size: 0.88rem;
+  color: #4a4a4a;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* Card Footer */
+.booking-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 26px;
+  background: #fbf9f6;
+  border-top: 1px solid rgba(181, 138, 85, 0.12);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.booking-ref-tag {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.booking-ref-tag code {
+  color: var(--color-accent, #b58a55);
+  font-weight: 700;
+}
+
+.consultation-guarantee {
+  font-size: 0.82rem;
+  color: #28a745;
+  font-weight: 600;
+}
+
+.btn-rebook-link {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-accent, #b58a55);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.btn-rebook-link:hover {
+  text-decoration: underline;
+  transform: translateX(3px);
+}
+
+/* Empty State */
+.portal-empty-card,
+.portal-feedback-card {
+  background: #ffffff;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
+}
+
+.empty-icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(181, 138, 85, 0.1);
+  color: var(--color-accent, #b58a55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .portal-hero-section {
+    padding: 4rem 0 3rem;
+  }
+  .portal-stats-bar {
+    padding: 1.2rem;
+  }
+  .portal-stat-divider {
+    display: none;
+  }
 }

@@ -1,51 +1,89 @@
-/* DesignFilters Component Styling */
+/* DesignFilters Component Styling - Luxury Architectural Polish */
 
 .design-filters-container {
   background-color: #ffffff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border: 1px solid rgba(213, 206, 197, 0.4);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  padding: 1.5rem 1.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(213, 206, 197, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.3s ease;
+}
+
+.design-filters-container:hover {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.05);
 }
 
 /* Category Filter Pills */
 .category-pills-wrapper {
   display: flex;
   align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.category-pills-wrapper::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
 }
 
 .btn-filter-pill {
   background-color: var(--bg-secondary);
   color: var(--text-muted);
-  border: 1px solid #e5dfd5;
+  border: 1px solid #e7e2d9;
   border-radius: 30px;
-  padding: 0.55rem 1.35rem;
+  padding: 0.55rem 1.25rem;
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
 }
 
 .btn-filter-pill:hover {
   color: var(--text-main);
-  background-color: #f1ebd8;
+  background-color: #f3efe6;
   border-color: var(--color-accent);
+  transform: translateY(-1px);
 }
 
 .btn-filter-pill.active {
   background-color: var(--text-main);
   color: #ffffff;
   border-color: var(--text-main);
-  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.15);
+  box-shadow: 0 4px 14px rgba(26, 26, 26, 0.18);
+}
+
+/* Pill Count Badge */
+.pill-count-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.pill-count-badge.badge-active {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Secondary Controls Row */
+.filter-controls-row {
+  border-color: rgba(0, 0, 0, 0.05) !important;
 }
 
 /* Search Input Styling */
 .search-input-group {
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid #d5cec5;
+  border: 1px solid #dcd5c9;
   transition: all 0.25s ease;
   background-color: #ffffff;
 }
@@ -59,23 +97,23 @@
   background: transparent;
   border: none;
   color: #8c867c;
-  padding-left: 1rem;
-  padding-right: 0.5rem;
+  padding-left: 0.9rem;
+  padding-right: 0.4rem;
 }
 
 .search-input {
   border: none !important;
   box-shadow: none !important;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-main);
-  padding: 0.65rem 0.5rem;
+  padding: 0.6rem 0.5rem;
   background: transparent;
 }
 
 .search-input::placeholder {
   color: #9c9589;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .btn-clear-search {
@@ -93,9 +131,59 @@
   color: var(--text-main);
 }
 
+/* Luxury Select Dropdowns */
+.filter-luxury-select {
+  border: 1px solid #dcd5c9;
+  border-radius: 6px;
+  padding: 0.5rem 2rem 0.5rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-size: 14px 10px;
+}
+
+.filter-luxury-select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(181, 138, 85, 0.15);
+  outline: none;
+}
+
+/* View Mode Toggle */
+.view-mode-toggle {
+  border: 1px solid #dcd5c9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.btn-view-mode {
+  background: transparent;
+  border: none;
+  color: #8c867c;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view-mode:hover {
+  color: var(--text-main);
+  background-color: var(--bg-secondary);
+}
+
+.btn-view-mode.active {
+  background-color: var(--text-main);
+  color: #ffffff;
+}
+
 /* Active Filters Bar */
 .active-filters-bar {
-  border-color: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
 }
 
 .bg-luxury-tag {
@@ -108,6 +196,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  font-size: 0.8rem;
 }
 
 .btn-tag-remove {
@@ -129,7 +218,7 @@
   background: none;
   border: none;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   cursor: pointer;
   text-decoration: underline;
   transition: color 0.2s ease;
@@ -141,11 +230,16 @@
 
 @media (max-width: 768px) {
   .design-filters-container {
-    padding: 1.15rem;
+    padding: 1.15rem 1rem;
   }
   
   .btn-filter-pill {
-    padding: 0.45rem 1rem;
-    font-size: 0.85rem;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .filter-luxury-select {
+    width: 100%;
+    margin-bottom: 0.25rem;
   }
 }

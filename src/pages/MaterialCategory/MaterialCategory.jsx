@@ -7,25 +7,34 @@ import MaterialCard from '../../components/MaterialCard/MaterialCard';
 import MaterialFilters from '../../components/MaterialFilters/MaterialFilters';
 import MaterialComparison from '../../components/MaterialComparison/MaterialComparison';
 import MaterialPreferenceSummary from '../../components/MaterialPreferenceSummary/MaterialPreferenceSummary';
+import woodCatBg from '../../assets/service_home.png';
+import glassCatBg from '../../assets/inspire_living.png';
+import paintCatBg from '../../assets/inspire_bedroom.png';
 import './MaterialCategory.css';
 
 const DEFAULT_FILTERS = { price: 'All', durability: 'All', room: 'All' };
 const MAX_COMPARE = 3;
 
+const CAT_HERO_BG = {
+  wood: woodCatBg,
+  glass: glassCatBg,
+  paint: paintCatBg,
+};
+
 const CATEGORY_META = {
   wood: {
     intro: 'Wood is the most versatile and timeless material in interior design. From structural furniture and kitchen cabinetry to decorative flooring and wall paneling, the right wood choice sets the tone for your entire interior. Explore the spectrum from budget-friendly engineered boards to heirloom-quality solid hardwoods.',
-    accent: '#8B6914',
+    accent: '#f3c278',
     bg: 'rgba(139, 105, 20, 0.05)'
   },
   glass: {
     intro: 'Glass introduces light, openness, and architectural sophistication to interior spaces. Modern glass processing — tempering, laminating, frosting, and tinting — allows designers to achieve both transparency and privacy, strength and elegance, in a single material.',
-    accent: '#1A6B8A',
+    accent: '#7bd5f5',
     bg: 'rgba(26, 107, 138, 0.05)'
   },
   paint: {
     intro: 'Paint is the most impactful and cost-effective way to transform an interior. The right finish affects how light behaves, how colour is perceived, and how surfaces wear over time. From chalky flat mattes to high-performance gloss, understanding each finish type is essential to achieving your intended look.',
-    accent: '#8A2F1A',
+    accent: '#f59e7b',
     bg: 'rgba(138, 47, 26, 0.05)'
   }
 };
@@ -120,48 +129,73 @@ function MaterialCategory() {
   }, [materials, search, filters]);
 
   const compareDisabled = compareIds.length >= MAX_COMPARE;
+  const currentHeroBg = CAT_HERO_BG[category] || woodCatBg;
 
   return (
     <div className="mat-category-page">
-      {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="mat-cat-hero border-bottom" style={{ '--cat-bg': catMeta.bg, '--cat-accent': catMeta.accent }}>
-        <div className="container">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="mb-4">
-            <ol className="breadcrumb mb-0 fs-7">
-              <li className="breadcrumb-item"><Link to="/" className="text-muted">Home</Link></li>
-              <li className="breadcrumb-item"><Link to="/materials" className="text-muted">Materials</Link></li>
-              <li className="breadcrumb-item active text-main fw-medium" aria-current="page">
-                {catData.label}
-              </li>
-            </ol>
-          </nav>
+      {/* ── Hero with Crystal-Clear Interior Background ──────────── */}
+      <section className="mat-cat-hero position-relative overflow-hidden border-bottom" style={{ '--cat-accent': catMeta.accent }}>
+        <div className="mat-cat-hero-bg-wrap">
+          <img
+            src={currentHeroBg}
+            alt={`${catData.label} Interior Design Architecture`}
+            className="mat-cat-hero-bg-img"
+          />
+          <div className="mat-cat-hero-bg-overlay"></div>
+        </div>
 
-          <div className="row align-items-center g-5">
-            <div className="col-lg-6">
-              <span className="text-uppercase letter-spacing-widest fs-7 fw-semibold d-block mb-2" style={{ color: catMeta.accent }}>
-                Material Category
-              </span>
-              <h1 className="display-5 text-serif fw-bold text-main mb-3">
-                {catData.label} Materials
-              </h1>
-              <p className="lead text-muted mb-0" style={{ fontSize: '0.98rem', lineHeight: 1.75 }}>
-                {catMeta.intro}
-              </p>
-            </div>
-            <div className="col-lg-6">
-              <div className="mat-cat-hero-img-wrap rounded overflow-hidden">
-                <img
-                  src={catData.image}
-                  alt={`${catData.label} material category`}
-                  className="mat-cat-hero-img"
-                  loading="eager"
-                />
+        <div className="container position-relative z-2">
+          <div className="row justify-content-center">
+            <div className="col-12 col-xl-11">
+              <div className="mat-cat-hero-glass-card">
+                {/* Breadcrumb */}
+                <nav aria-label="breadcrumb" className="mb-4">
+                  <ol className="breadcrumb mb-0 fs-7">
+                    <li className="breadcrumb-item"><Link to="/" className="text-white-50">Home</Link></li>
+                    <li className="breadcrumb-item"><Link to="/materials" className="text-white-50">Materials</Link></li>
+                    <li className="breadcrumb-item active text-gold fw-medium" aria-current="page">
+                      {catData.label}
+                    </li>
+                  </ol>
+                </nav>
+
+                <div className="row align-items-center g-4">
+                  <div className="col-lg-8">
+                    <span className="text-uppercase letter-spacing-widest fs-7 fw-bold d-block mb-2" style={{ color: catMeta.accent }}>
+                      — ARCHITECTURAL SPECIFICATIONS —
+                    </span>
+                    <h1 className="display-5 text-serif fw-bold text-white mb-3">
+                      {catData.label} <span className="text-accent-gold">Materials</span>
+                    </h1>
+                    <p className="lead text-white-50 mb-0" style={{ fontSize: '1.02rem', lineHeight: 1.7, maxWidth: '640px' }}>
+                      {catMeta.intro}
+                    </p>
+                  </div>
+
+                  {/* Category Switcher Pills */}
+                  <div className="col-lg-4 text-lg-end">
+                    <div className="mat-cat-nav-pills d-flex flex-column gap-2 align-items-lg-end">
+                      <span className="fs-7 text-white-50 fw-semibold text-uppercase letter-spacing-widest">Other Pillars:</span>
+                      <div className="d-flex gap-2 flex-wrap justify-content-lg-end">
+                        {category !== 'wood' && (
+                          <Link to="/materials/wood" className="mat-cat-pill-btn">🪵 Wood</Link>
+                        )}
+                        {category !== 'glass' && (
+                          <Link to="/materials/glass" className="mat-cat-pill-btn">🪟 Glass</Link>
+                        )}
+                        {category !== 'paint' && (
+                          <Link to="/materials/paint" className="mat-cat-pill-btn">🎨 Paint</Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
 
       {/* ── Compare Banner (if active) ─────────────────────────── */}
       {compareIds.length > 0 && (

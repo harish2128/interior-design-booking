@@ -1,31 +1,677 @@
-/* Home Page Style Sheets */
-
-/* Step Items Timeline Decoration */
-.how-it-works-steps {
+/* ============================================================
+   3. "3 Simple Steps" Showcase Section with Luxury Background
+   ============================================================ */
+.steps-showcase-section {
   position: relative;
+  overflow: hidden;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 0;
+  border-top: 1px solid rgba(181, 138, 85, 0.15);
+  border-bottom: 1px solid rgba(181, 138, 85, 0.15);
 }
 
-.step-item {
-  transition: var(--transition-smooth);
-}
-
-.step-item:hover {
-  transform: translateY(-5px);
-}
-
-.step-number-container {
-  display: inline-block;
-  position: relative;
-}
-
-.step-num::after {
-  content: '';
+.steps-bg-wrap {
   position: absolute;
-  bottom: -6px;
-  left: 20%;
-  right: 20%;
-  height: 2px;
-  background-color: var(--color-accent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.steps-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.98) contrast(1.04);
+}
+
+/* Clear, subtle warm light overlay so the interior image remains crystal-clear and vivid */
+.steps-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(250, 246, 240, 0.12) 50%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  pointer-events: none;
+}
+
+.steps-header {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.5rem 1rem 1rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.steps-eyebrow {
+  display: inline-block;
+  color: var(--color-accent, #b58a55);
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 5px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(181, 138, 85, 0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.steps-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.22;
+  color: var(--text-main, #1a1a1a);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+.steps-subtitle {
+  font-size: 1.05rem;
+  color: #35322e;
+  font-weight: 500;
+  max-width: 660px;
+  line-height: 1.6;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.steps-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 2rem;
+}
+
+.process-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 36px rgba(15, 15, 15, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #1a1a1a;
+}
+
+.process-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(229, 169, 59, 0.8);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(181, 138, 85, 0.35);
+}
+
+/* Card Internal Background Image – Crystal Clear & Vivid */
+.process-card-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.process-card-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.95) contrast(1.08);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.process-card:hover .process-card-bg-img {
+  transform: scale(1.08);
+  filter: brightness(1.02) contrast(1.12);
+}
+
+/* Scrim overlay: transparent at top/middle so the interior photo is 100% visible, dark at bottom for crisp text contrast */
+.process-card-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.25) 0%,
+    rgba(15, 15, 15, 0.35) 35%,
+    rgba(15, 15, 15, 0.78) 70%,
+    rgba(15, 15, 15, 0.94) 100%
+  );
+  transition: background 0.35s ease;
+}
+
+.process-card:hover .process-card-bg-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.15) 0%,
+    rgba(15, 15, 15, 0.28) 35%,
+    rgba(15, 15, 15, 0.72) 70%,
+    rgba(15, 15, 15, 0.90) 100%
+  );
+}
+
+.process-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 26px;
+}
+
+.process-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.process-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: all 0.35s ease;
+}
+
+.process-card:hover .process-icon-box {
+  background: var(--color-accent, #b58a55);
+  border-color: #f3c278;
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(181, 138, 85, 0.5);
+}
+
+.process-step-num {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #f3c278;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  letter-spacing: -0.02em;
+}
+
+.process-card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 1.25rem;
+}
+
+.process-card-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.process-card-desc {
+  font-size: 0.95rem;
+  color: #f0ede6;
+  line-height: 1.55;
+  margin-bottom: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.process-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.process-card-action {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.process-card:hover .process-card-action {
+  background: var(--color-accent, #b58a55);
+  border-color: #f3c278;
+  color: #ffffff;
+  transform: translateX(6px) scale(1.05);
+  box-shadow: 0 4px 14px rgba(181, 138, 85, 0.5);
+}
+
+/* ============================================================
+   5. "Compare & Choose" Company Showcase Section with Background
+   ============================================================ */
+.companies-showcase-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 0;
+  border-top: 1px solid rgba(181, 138, 85, 0.15);
+  border-bottom: 1px solid rgba(181, 138, 85, 0.15);
+}
+
+.companies-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.companies-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.98) contrast(1.04);
+}
+
+.companies-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(250, 246, 240, 0.12) 50%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  pointer-events: none;
+}
+
+.companies-header {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.5rem 1rem 1rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.companies-eyebrow {
+  display: inline-block;
+  color: var(--color-accent, #b58a55);
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 5px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(181, 138, 85, 0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.companies-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.22;
+  color: var(--text-main, #1a1a1a);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+.companies-subtitle {
+  font-size: 1.05rem;
+  color: #35322e;
+  font-weight: 500;
+  max-width: 660px;
+  line-height: 1.6;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* Trust Bar */
+.companies-trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.trust-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main, #1a1a1a);
+}
+
+.trust-badge-icon {
+  color: var(--color-accent, #b58a55);
+  display: flex;
+  align-items: center;
+}
+
+.trust-badge-divider {
+  width: 1px;
+  height: 20px;
+  background-color: rgba(181, 138, 85, 0.3);
+}
+
+/* Carousel Container & Nav Buttons */
+.companies-carousel-wrap {
+  position: relative;
+  padding: 0 10px;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  color: var(--text-main, #1a1a1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.carousel-prev {
+  left: -20px;
+}
+
+.carousel-next {
+  right: -20px;
+}
+
+.carousel-nav-btn:hover {
+  background: var(--color-accent, #b58a55);
+  border-color: var(--color-accent, #b58a55);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* 4-Columns Grid */
+.companies-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.company-preview-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 36px rgba(15, 15, 15, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #1a1a1a;
+}
+
+.company-preview-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(229, 169, 59, 0.8);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(181, 138, 85, 0.35);
+}
+
+/* Card Internal Background Image & Translucent Dark Scrim */
+.company-card-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.company-card-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.95) contrast(1.08);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.company-preview-card:hover .company-card-bg-img {
+  transform: scale(1.08);
+  filter: brightness(1.02) contrast(1.12);
+}
+
+.company-card-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.25) 0%,
+    rgba(15, 15, 15, 0.38) 35%,
+    rgba(15, 15, 15, 0.82) 70%,
+    rgba(15, 15, 15, 0.95) 100%
+  );
+  transition: background 0.35s ease;
+}
+
+.company-preview-card:hover .company-card-bg-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.15) 0%,
+    rgba(15, 15, 15, 0.30) 35%,
+    rgba(15, 15, 15, 0.76) 70%,
+    rgba(15, 15, 15, 0.92) 100%
+  );
+}
+
+.company-card-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 20px 20px;
+}
+
+.company-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.company-emblem-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.company-preview-card:hover .company-emblem-badge {
+  transform: scale(1.08);
+}
+
+.company-rating-pill {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.rating-star {
+  color: #f3c278;
+}
+
+.company-card-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.company-identity-block {
+  margin-bottom: 0.75rem;
+}
+
+.company-name {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.company-location {
+  font-size: 0.82rem;
+  color: #f3c278;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.company-card-tagline {
+  font-size: 0.85rem;
+  color: #f0ede6;
+  line-height: 1.45;
+  margin-bottom: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.company-styles-line {
+  font-size: 0.78rem;
+  color: #e2ded7;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 10px;
+  margin-top: 0.75rem;
+}
+
+.style-bullet {
+  color: #f3c278;
+  font-size: 0.7rem;
+}
+
+.company-card-footer-action {
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+}
+
+.btn-explore-studio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.company-preview-card:hover .btn-explore-studio {
+  background: var(--color-accent, #b58a55);
+  border-color: #f3c278;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(181, 138, 85, 0.5);
+  transform: translateY(-2px);
+}
+
+.style-bullet {
+  color: rgba(181, 138, 85, 0.6);
+  font-size: 0.7rem;
+}
+
+/* Responsive adjustments for Company Grid */
+@media (max-width: 1200px) {
+  .companies-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .companies-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .carousel-nav-btn {
+    display: none;
+  }
+  .companies-trust-bar {
+    border-radius: 16px;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .trust-badge-divider {
+    display: none;
+  }
 }
 
 /* Inspiration Section grid cards */
@@ -97,31 +743,225 @@
   color: #ffffff;
 }
 
-/* Booking CTA glow element */
-.cta-glow-element {
+/* ============================================================
+   7. Booking CTA Showcase Section with Luxury Interior Background
+   ============================================================ */
+.booking-cta-showcase-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+  border-top: 1px solid rgba(181, 138, 85, 0.25);
+}
+
+.booking-cta-bg-wrap {
   position: absolute;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle, 
-    rgba(181, 138, 85, 0.08) 0%, 
-    rgba(181, 138, 85, 0.02) 50%, 
-    rgba(181, 138, 85, 0) 100%
-  );
-  top: -100px;
-  right: -100px;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
+}
+
+.booking-cta-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.0) contrast(1.06);
+  transform: scale(1.01);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.booking-cta-showcase-section:hover .booking-cta-bg-img {
+  transform: scale(1.04);
+}
+
+/* Crystal-clear subtle dark tint so the architectural interior photo is 100% visible */
+.booking-cta-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.28) 0%,
+    rgba(14, 15, 18, 0.35) 50%,
+    rgba(14, 15, 18, 0.48) 100%
+  );
+  pointer-events: none;
+}
+
+/* Luxury Glassmorphic Center Card */
+.booking-cta-glass-card {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 3.8rem 3rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(243, 194, 120, 0.15);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.booking-cta-glass-card:hover {
+  border-color: rgba(243, 194, 120, 0.4);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 35px rgba(243, 194, 120, 0.12);
+}
+
+.cta-eyebrow-pill {
+  display: inline-block;
+  color: #f3c278;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(181, 138, 85, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(243, 194, 120, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.cta-main-heading {
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+
+.text-accent-gold {
+  color: #f3c278;
+  background: linear-gradient(135deg, #fce0aa 0%, #d4a055 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-main-subtitle {
+  color: #eae7df;
+  font-size: 1.12rem;
+  max-width: 680px;
+  line-height: 1.65;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Feature highlights bar */
+.cta-features-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: #ffffff;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.feature-pill-icon {
+  font-size: 1rem;
+}
+
+/* Action buttons */
+.btn-luxury-gold {
+  background: linear-gradient(135deg, #d4a055 0%, #b58a55 100%);
+  color: #ffffff !important;
+  border: 1px solid #fce0aa;
+  border-radius: 12px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(181, 138, 85, 0.45);
+  text-decoration: none;
+  transition: all 0.35s ease;
+}
+
+.btn-luxury-gold:hover {
+  background: linear-gradient(135deg, #e5b36a 0%, #c99c63 100%);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(181, 138, 85, 0.65);
+}
+
+.cta-actions-group .btn-luxury-outline,
+.cta-luxury-card .btn-luxury-outline {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: all 0.35s ease;
+}
+
+.cta-actions-group .btn-luxury-outline:hover,
+.cta-luxury-card .btn-luxury-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #f3c278;
+  color: #f3c278 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cta-concierge-note {
+  font-size: 0.92rem;
+  color: #c9c5bd;
+}
+
+.cta-phone-link {
+  color: #f3c278;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cta-phone-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.cta-dot {
+  margin: 0 8px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.text-muted-gold {
+  color: #a8a49c;
 }
 
 /* Responsive adjustment for Grid Items */
 @media (max-width: 991.98px) {
-  .step-item {
-    margin-bottom: 2rem;
+  .steps-showcase-section {
+    padding: 4.5rem 0;
+    min-height: auto;
   }
-  .step-item:last-child {
-    margin-bottom: 0;
+  .steps-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .process-card {
+    padding: 26px 22px;
   }
   .inspiration-item {
     height: 320px;
@@ -129,7 +969,17 @@
 }
 
 @media (max-width: 575.98px) {
+  .steps-showcase-section {
+    padding: 3.5rem 0;
+  }
+  .steps-title {
+    font-size: 1.7rem;
+  }
+  .steps-subtitle {
+    font-size: 0.95rem;
+  }
   .inspiration-item {
     height: 260px;
   }
 }
+

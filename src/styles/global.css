@@ -60,11 +60,15 @@ a:hover {
 }
 
 .text-accent {
-  color: var(--color-accent);
+  color: var(--color-accent) !important;
+}
+
+.text-main {
+  color: var(--text-main, #1a1a1a) !important;
 }
 
 .bg-warm {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-secondary) !important;
 }
 
 .bg-luxury-dark {
@@ -72,10 +76,34 @@ a:hover {
   color: #ffffff;
 }
 
+/* Form Controls & Inputs - Ensure all text words are dark and visible */
+.form-control,
+.form-select,
+input,
+textarea,
+select {
+  color: var(--text-main, #1a1a1a) !important;
+  background-color: #ffffff;
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #8c867c !important;
+  opacity: 1;
+}
+
+/* Badges on light/warm backgrounds */
+.badge.bg-warm,
+.badge.border {
+  color: var(--text-main, #1a1a1a) !important;
+  border-color: rgba(181, 138, 85, 0.35) !important;
+}
+
 /* Premium Button Overrides */
 .btn-luxury {
   background-color: var(--color-accent);
-  color: #ffffff;
+  color: #ffffff !important;
   font-family: var(--font-heading);
   font-weight: 500;
   font-size: 0.95rem;
@@ -90,31 +118,34 @@ a:hover {
 .btn-luxury:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
-  color: #ffffff;
+  color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(181, 138, 85, 0.2);
 }
 
 .btn-luxury-outline {
-  background-color: transparent;
-  color: var(--text-main);
+  background-color: #ffffff;
+  color: var(--text-main, #1a1a1a) !important;
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
   padding: 0.75rem 2rem;
-  border: 1px solid #d5cec5;
+  border: 1.5px solid #d5cec5;
   border-radius: 4px;
   transition: var(--transition-smooth);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-luxury-outline:hover {
-  background-color: var(--text-main);
-  border-color: var(--text-main);
-  color: #ffffff;
+  background-color: var(--text-main, #1a1a1a) !important;
+  border-color: var(--text-main, #1a1a1a) !important;
+  color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .btn-luxury-dark {

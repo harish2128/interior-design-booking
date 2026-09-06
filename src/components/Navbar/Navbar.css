@@ -1,136 +1,414 @@
-/* Custom Sticky Navbar Styles */
-.custom-navbar {
-  background-color: transparent;
-  transition: var(--transition-smooth);
-  border-bottom: 1px solid transparent;
-  backdrop-filter: blur(0px);
+/* Compact Luxury Navbar Styles - InteriorSpace */
+
+.custom-header {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+  transition: all 0.3s ease;
+  width: 100%;
 }
 
-/* Scrolled style */
-.navbar-scrolled {
-  background-color: rgba(255, 255, 255, 0.95);
-  box-shadow: var(--shadow-subtle);
-  border-bottom: 1px solid rgba(181, 138, 85, 0.08);
+.custom-header.header-scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(181, 138, 85, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
-/* Brand logo styling */
-.navbar-brand {
-  font-size: 1.5rem;
-  letter-spacing: 0.04em;
-  transition: var(--transition-fast);
+/* Navbar Container */
+.navbar-container {
+  width: min(94%, 1440px);
+  margin: 0 auto;
+  min-height: 74px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
 }
 
-.logo-text-main {
-  color: var(--text-main);
-  font-weight: 700;
+/* 1. Brand / Logo */
+.navbar-brand-custom {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  width: auto;
+  transition: opacity 0.2s ease;
 }
 
-.logo-text-sub {
-  color: var(--text-main);
-  font-weight: 300;
+.navbar-brand-custom:hover {
+  opacity: 0.92;
 }
 
-.logo-icon {
-  transition: var(--transition-smooth);
+.navbar-brand-logo-img {
+  height: 52px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.08) brightness(0.98);
+  transition: transform 0.3s ease;
 }
 
-.navbar-brand:hover .logo-icon {
-  transform: translateY(-1.5px) scale(1.05);
+.navbar-brand-custom:hover .navbar-brand-logo-img {
+  transform: scale(1.03);
 }
 
-/* Navigation Links */
-.custom-navbar .nav-link {
-  font-family: var(--font-heading);
+/* Menu Wrapper (Desktop Horizontal Row) */
+.nav-menu-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-grow: 1;
+  margin-left: clamp(12px, 2vw, 32px);
+}
+
+/* 2. Navigation Links List */
+.nav-links-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.25vw, 24px);
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link-item {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.92rem;
   font-weight: 500;
-  font-size: 0.95rem;
-  color: var(--text-main);
-  padding: 0.5rem 1.25rem !important;
+  color: var(--text-main, #1a1a1a);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 0;
   position: relative;
-  transition: var(--transition-fast);
-  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+  letter-spacing: 0.01em;
 }
 
-.custom-navbar .nav-link:hover {
-  color: var(--color-accent) !important;
+.nav-link-item:hover {
+  color: var(--color-accent, #b58a55);
 }
 
-/* Active Link Underline Effect */
-.custom-navbar .nav-link::after {
+/* Active Link Underline */
+.nav-link-item::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 1.25rem;
-  right: 1.25rem;
+  left: 0;
+  width: 100%;
   height: 2px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent, #b58a55);
   transform: scaleX(0);
-  transition: var(--transition-smooth);
   transform-origin: bottom right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 1px;
 }
 
-.custom-navbar .nav-link:hover::after,
-.custom-navbar .active-link::after {
+.nav-link-item:hover::after,
+.nav-link-item.active-link::after {
   transform: scaleX(1);
   transform-origin: bottom left;
 }
 
-.custom-navbar .active-link {
-  color: var(--color-accent) !important;
+.nav-link-item.active-link {
+  color: var(--color-accent, #b58a55);
+  font-weight: 600;
 }
 
-/* Navbar button override */
-.btn-navbar {
-  font-size: 0.85rem;
-  padding: 0.6rem 1.5rem;
+/* 3. Right Actions Area */
+.nav-right-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-/* Custom Hamburger Icon Animation */
-.navbar-toggler {
-  padding: 0.25rem 0.75rem;
-  outline: none;
+/* User Profile & Logout Area */
+.nav-user-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text-main, #1a1a1a);
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-user-profile:hover {
+  color: var(--color-accent, #b58a55);
+}
+
+.user-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: rgba(181, 138, 85, 0.12);
+  color: var(--color-accent, #b58a55);
+  flex-shrink: 0;
+}
+
+.user-display-name {
+  line-height: 1;
+}
+
+/* Subtle Text Logout */
+.btn-navbar-logout {
   background: transparent;
+  border: none;
+  padding: 4px 6px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted, #737373);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.btn-navbar-logout:hover {
+  color: #c94a4a;
+}
+
+/* Logged out Auth Links */
+.nav-auth-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-navbar-auth-link {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-main, #1a1a1a);
+  text-decoration: none;
+  padding: 4px 6px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-navbar-auth-link:hover {
+  color: var(--color-accent, #b58a55);
+}
+
+.btn-navbar-auth-btn {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-main, #1a1a1a);
+  text-decoration: none;
+  border: 1px solid rgba(181, 138, 85, 0.35);
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-navbar-auth-btn:hover {
+  background-color: var(--color-accent-light, #f5eedf);
+  color: var(--color-accent, #b58a55);
+  border-color: var(--color-accent, #b58a55);
+}
+
+/* 4. Book Consultation Primary CTA Button */
+.btn-book-consultation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  background-color: var(--color-accent, #b58a55);
+  color: #ffffff !important;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid var(--color-accent, #b58a55);
+  white-space: nowrap;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(181, 138, 85, 0.18);
+  flex-shrink: 0;
+}
+
+.btn-book-consultation:hover {
+  background-color: var(--color-accent-hover, #966f40);
+  border-color: var(--color-accent-hover, #966f40);
+  color: #ffffff !important;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(181, 138, 85, 0.28);
+}
+
+/* Mobile Toggler Button */
+.navbar-toggler-custom {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  outline: none;
+  z-index: 1060;
 }
 
 .toggler-icon {
   display: block;
   width: 22px;
   height: 2px;
-  background-color: var(--text-main);
-  margin: 5px 0;
-  transition: var(--transition-smooth);
+  background-color: var(--text-main, #1a1a1a);
+  border-radius: 2px;
+  transition: all 0.3s ease;
 }
 
-.navbar-toggler.open .top-bar {
-  transform: rotate(45deg) translate(5px, 5px);
+.navbar-toggler-custom.open .top-bar {
+  transform: translateY(7px) rotate(45deg);
 }
 
-.navbar-toggler.open .middle-bar {
+.navbar-toggler-custom.open .middle-bar {
   opacity: 0;
   transform: scaleX(0);
 }
 
-.navbar-toggler.open .bottom-bar {
-  transform: rotate(-45deg) translate(5px, -5px);
+.navbar-toggler-custom.open .bottom-bar {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Responsive Overrides */
-@media (max-width: 991.98px) {
-  .custom-navbar {
-    background-color: #ffffff !important;
-    border-bottom: 1px solid rgba(181, 138, 85, 0.08);
+/* ============================================================
+   RESPONSIVE STYLES
+   ============================================================ */
+
+/* Laptop adjustments to maintain 1-line layout on 1180px - 1380px */
+@media (max-width: 1380px) {
+  .nav-links-list {
+    gap: 12px;
   }
-  
-  .navbar-collapse {
-    background-color: #ffffff;
-    padding: 1.5rem 0 1rem 0;
+  .nav-link-item {
+    font-size: 0.88rem;
   }
-  
-  .custom-navbar .nav-link {
-    padding: 0.75rem 0 !important;
-  }
-  
-  .custom-navbar .nav-link::after {
-    display: none;
+  .btn-book-consultation {
+    height: 42px;
+    padding: 0 16px;
+    font-size: 0.78rem;
   }
 }
+
+/* Responsive Drawer for Screens Below 1180px */
+@media (max-width: 1180px) {
+  .navbar-toggler-custom {
+    display: flex;
+  }
+
+  .nav-menu-wrapper {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.5rem 2rem 2rem;
+    margin-left: 0;
+    border-bottom: 1px solid rgba(181, 138, 85, 0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+
+  .nav-menu-wrapper.show-mobile {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .nav-link-item {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.03);
+  }
+
+  .nav-link-item::after {
+    display: none;
+  }
+
+  .nav-right-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .nav-user-area {
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px 0;
+  }
+
+  .nav-auth-area {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .btn-navbar-auth-link {
+    text-align: center;
+    padding: 8px 0;
+  }
+
+  .btn-navbar-auth-btn {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .btn-book-consultation {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+  }
+}
+

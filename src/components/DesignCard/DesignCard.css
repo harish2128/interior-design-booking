@@ -173,3 +173,34 @@
 .fs-8 {
   font-size: 0.75rem;
 }
+
+/* Room Size Badge on Image */
+.design-size-badge {
+  background-color: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Designer & Meta Subtitle */
+.design-meta-sub {
+  color: #7a756d;
+}
+
+.meta-divider {
+  color: #c5beba;
+  font-size: 0.65rem;
+}
+
+.designer-name {
+  color: var(--text-muted);
+}
+

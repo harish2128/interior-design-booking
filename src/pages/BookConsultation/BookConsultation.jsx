@@ -5,6 +5,7 @@ import { createBooking } from '../../services/api';
 import { designsData } from '../../data/designs';
 import { woodMaterials, glassMaterials, paintMaterials, getMaterialById } from '../../data/materials';
 import { useMaterialPreferences } from '../../hooks/useMaterialPreferences';
+import bookingHeroBg from '../../assets/hero_interior.png';
 import './BookConsultation.css';
 
 const PROPERTY_TYPES = ['Apartment', 'Villa', 'Independent House', 'Office'];
@@ -243,15 +244,34 @@ function BookConsultation() {
   };
 
   return (
-    <div className="booking-page bg-warm py-5">
-      <div className="container" style={{ maxWidth: '960px' }}>
+    <div className="booking-page">
+      {/* ── 1. Hero Header with Interior Background ──────────── */}
+      <section className="booking-hero-section position-relative overflow-hidden border-bottom">
+        <div className="booking-hero-bg-wrap">
+          <img src={bookingHeroBg} alt="Interior Design Consultation" className="booking-hero-bg-img" />
+          <div className="booking-hero-bg-overlay"></div>
+        </div>
+
+        <div className="container position-relative z-2">
+          <div className="text-center py-5">
+            <span className="booking-eyebrow-pill mb-2">— TAILORED ARCHITECTURAL SESSIONS —</span>
+            <h1 className="booking-hero-title text-serif text-white mb-2">
+              Book Your Design <span className="text-accent-gold">Consultation</span>
+            </h1>
+            <p className="booking-hero-subtitle mx-auto mb-0">
+              Personalized 1-on-1 consultation with senior interior architects. Receive initial 3D concepts, material advice, and transparent budgets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="container py-5" style={{ maxWidth: '960px' }}>
         
-        {/* Progress Tracker Header */}
-        <div className="card-luxury p-4 mb-4 text-center">
-          <span className="text-uppercase text-accent letter-spacing-widest fs-8 fw-bold d-block mb-2">
-            Step {currentStep} of 7
+        {/* Progress Tracker Card */}
+        <div className="booking-tracker-card p-4 mb-4 text-center">
+          <span className="text-uppercase text-accent letter-spacing-widest fs-8 fw-bold d-block mb-1">
+            Step {currentStep} of 7 — {['Studio Selection', 'Space Definition', 'Material Palette', 'Project Specs', 'Consultation Schedule', 'Client Details', 'Final Review'][currentStep - 1]}
           </span>
-          <h1 className="h3 text-serif text-main fw-bold mb-3">Book Your Design Consultation</h1>
           
           <div className="step-progress-wrapper d-none d-md-flex justify-content-between position-relative mt-4 mb-2">
             <div className="step-progress-line" style={{ width: `${((currentStep - 1) / 6) * 100}%` }}></div>
@@ -269,8 +289,8 @@ function BookConsultation() {
           </div>
         </div>
 
-        {/* Form Body */}
-        <div className="card-luxury p-4 p-md-5 bg-white">
+        {/* Form Body Card */}
+        <div className="booking-form-luxury-card p-4 p-md-5 bg-white">
           
           {/* STEP 1: SELECT COMPANY */}
           {currentStep === 1 && (
@@ -619,14 +639,14 @@ function BookConsultation() {
                 </div>
 
                 <div className="col-12">
-                  <span className="d-block text-muted fs-8 text-uppercase fw-semibold">Selected Material Palette</span>
-                  <div className="d-flex flex-wrap gap-1 mt-1">
+                  <span className="d-block text-muted fs-8 text-uppercase fw-semibold mb-2">Selected Material Palette</span>
+                  <div className="d-flex flex-wrap gap-2 mt-1">
                     {[
                       ...preferences.wood.map(id => getMaterialById(id)?.name),
                       ...preferences.glass.map(id => getMaterialById(id)?.name),
                       ...preferences.paint.map(id => getMaterialById(id)?.name),
                     ].filter(Boolean).map((name, idx) => (
-                      <span key={idx} className="badge bg-warm border text-main fs-8 px-2 py-1">
+                      <span key={idx} className="material-selected-badge">
                         {name}
                       </span>
                     )) || <span className="text-muted fs-8">No materials selected</span>}

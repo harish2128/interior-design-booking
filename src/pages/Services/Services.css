@@ -1,140 +1,385 @@
+/* ============================================================
+   Services Page - Luxury Architectural Interior Styling
+   ============================================================ */
 .services-page {
-  background-color: var(--bg-warm);
-  color: var(--text-main);
+  background-color: var(--bg-warm, #faf7f2);
+  color: var(--text-main, #1a1a1a);
+  overflow-x: hidden;
 }
 
-/* Services Hero */
-.services-hero {
-  padding: 80px 0;
+/* ─── 1. Services Hero Section with Interior Background ─────── */
+.services-hero-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: 6.5rem 0 5.5rem;
+  border-bottom: 1px solid rgba(181, 138, 85, 0.25);
+}
+
+.services-hero-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.services-hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.0) contrast(1.05);
+  transform: scale(1.02);
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.services-hero-section:hover .services-hero-bg-img {
+  transform: scale(1.05);
+}
+
+.services-hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.30) 0%,
+    rgba(14, 15, 18, 0.38) 50%,
+    rgba(14, 15, 18, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+.services-hero-glass-card {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 4rem 3rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(243, 194, 120, 0.15);
+  transition: all 0.4s ease;
+}
+
+.services-hero-glass-card:hover {
+  border-color: rgba(243, 194, 120, 0.4);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 35px rgba(243, 194, 120, 0.12);
+}
+
+.services-eyebrow-pill {
+  display: inline-block;
+  color: #f3c278;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(181, 138, 85, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(243, 194, 120, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.services-main-title {
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+
+.services-main-lead {
+  color: #eae7df;
+  font-size: 1.15rem;
+  max-width: 720px;
+  line-height: 1.7;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* ─── 2. Service Cards Grid Section ─────────────────────────── */
+.services-grid-section {
+  padding: 6rem 0;
+  background: #ffffff;
   border-bottom: 1px solid rgba(181, 138, 85, 0.15);
 }
 
-.services-subtitle {
-  font-size: 0.8rem;
+.services-section-eyebrow {
+  display: inline-block;
+  color: var(--color-accent, #b58a55);
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.82rem;
   letter-spacing: 0.2em;
-  color: var(--color-accent);
-  font-weight: 700;
   text-transform: uppercase;
+  margin-bottom: 0.75rem;
 }
 
-.services-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-/* Section spacing */
-.services-section {
-  padding: 80px 0;
-}
-
-.services-section-border {
-  border-bottom: 1px solid rgba(181, 138, 85, 0.1);
-}
-
-/* Service Cards */
-.service-feature-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  padding: 40px 30px;
-  border-radius: 8px;
+.service-luxury-card {
+  background: var(--bg-warm, #faf7f2);
+  border: 1px solid rgba(181, 138, 85, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s ease;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
-.service-feature-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
+.service-luxury-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(181, 138, 85, 0.6);
+  box-shadow: 0 20px 48px rgba(181, 138, 85, 0.18);
+  background: #ffffff;
 }
 
-.service-card-icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(181, 138, 85, 0.08);
+.service-card-media-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.service-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.service-luxury-card:hover .service-card-img {
+  transform: scale(1.08);
+}
+
+.service-card-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.1) 0%,
+    rgba(14, 15, 18, 0.4) 100%
+  );
+}
+
+.service-badge-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(18, 18, 22, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f3c278;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(243, 194, 120, 0.3);
+}
+
+.service-card-body {
+  padding: 26px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-accent);
-  margin-bottom: 24px;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.service-card-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent, #b58a55);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
 }
 
 .service-card-title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--text-main, #1a1a1a);
   margin-bottom: 12px;
+  line-height: 1.3;
 }
 
 .service-card-desc {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  color: #555;
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
-.service-card-btn {
-  margin-top: auto;
-  align-self: flex-start;
-  padding: 10px 20px;
-  font-size: 0.8rem;
+.service-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent, #b58a55);
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.92rem;
   letter-spacing: 0.05em;
-  font-weight: 600;
-  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 18px;
+  background: rgba(181, 138, 85, 0.08);
+  border: 1px solid rgba(181, 138, 85, 0.25);
+  border-radius: 10px;
+  transition: all 0.3s ease;
 }
 
-/* Steps Layout */
-.steps-container {
-  position: relative;
+.service-action-btn:hover {
+  background: var(--color-accent, #b58a55);
+  color: #ffffff;
+  border-color: var(--color-accent, #b58a55);
+  transform: translateX(4px);
 }
 
-.step-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  padding: 30px;
-  border-radius: 8px;
+/* ─── 3. Process Workflow Section ───────────────────────────── */
+.services-workflow-section {
+  padding: 6rem 0;
+  background: var(--bg-warm, #faf7f2);
+  border-bottom: 1px solid rgba(181, 138, 85, 0.15);
+}
+
+.workflow-step-card {
+  background: #ffffff;
+  border: 1px solid rgba(181, 138, 85, 0.2);
+  border-radius: 18px;
+  padding: 32px 24px;
   height: 100%;
   position: relative;
-  transition: all 0.2s ease;
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
 }
 
-.step-card:hover {
-  border-color: rgba(181, 138, 85, 0.3);
+.workflow-step-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(181, 138, 85, 0.6);
+  box-shadow: 0 16px 36px rgba(181, 138, 85, 0.15);
 }
 
-.step-number {
-  font-family: var(--font-serif);
-  font-size: 2rem;
+.workflow-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.workflow-step-num {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-accent, #b58a55);
+}
+
+.workflow-step-icon {
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(181, 138, 85, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-step-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-accent);
-  opacity: 0.8;
+  color: var(--text-main, #1a1a1a);
+  margin-bottom: 10px;
 }
 
-.step-title {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin: 12px 0 8px;
+.workflow-step-desc {
+  font-size: 0.92rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 0;
 }
 
-/* Horizontal connectors on Desktop */
-@media (min-width: 992px) {
-  .step-card::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: -24px;
-    width: 24px;
-    height: 1px;
-    background: rgba(181, 138, 85, 0.25);
-    z-index: 1;
+/* ─── 4. Services CTA Section with Interior Background ──────── */
+.services-cta-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+}
+
+.services-cta-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.services-cta-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.0) contrast(1.06);
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.services-cta-section:hover .services-cta-bg-img {
+  transform: scale(1.05);
+}
+
+.services-cta-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.28) 0%,
+    rgba(14, 15, 18, 0.35) 50%,
+    rgba(14, 15, 18, 0.48) 100%
+  );
+  pointer-events: none;
+}
+
+.services-cta-glass-card {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 3.8rem 3rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(243, 194, 120, 0.15);
+  transition: all 0.4s ease;
+}
+
+.services-cta-glass-card:hover {
+  border-color: rgba(243, 194, 120, 0.4);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 35px rgba(243, 194, 120, 0.12);
+}
+
+.services-cta-subtitle {
+  color: #eae7df;
+  font-size: 1.12rem;
+  max-width: 680px;
+  line-height: 1.65;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .services-hero-section {
+    padding: 5rem 0 4rem;
+    min-height: auto;
   }
-  .col-lg-3:last-child .step-card::after {
-    display: none;
+  .services-hero-glass-card {
+    padding: 2.5rem 1.8rem;
+  }
+  .service-card-media-wrap {
+    height: 190px;
   }
 }

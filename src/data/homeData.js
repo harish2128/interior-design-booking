@@ -40,40 +40,11 @@ export const servicesData = [
   }
 ];
 
-import { allDesignersList } from './companiesData';
+import { allDesignersList, companiesList } from './companiesData';
 
 export const designersData = allDesignersList.slice(0, 3);
 
-export const companiesData = [
-  {
-    id: 'c1',
-    name: 'Livspace',
-    rating: 4.9,
-    startingPrice: '₹1,200 / sq.ft',
-    specialty: 'Full Home Makeovers'
-  },
-  {
-    id: 'c2',
-    name: 'HomeLane',
-    rating: 5.0,
-    startingPrice: '₹1,000 / sq.ft',
-    specialty: 'Minimalist & Japandi'
-  },
-  {
-    id: 'c3',
-    name: 'DesignCafe',
-    rating: 4.8,
-    startingPrice: '₹1,400 / sq.ft',
-    specialty: 'Luxury Living Spaces'
-  },
-  {
-    id: 'c4',
-    name: 'Bonito Designs',
-    rating: 4.7,
-    startingPrice: '₹1,100 / sq.ft',
-    specialty: 'Modular Kitchens & Wardrobes'
-  }
-];
+export const companiesData = companiesList;
 
 export const inspirationsData = [
   {

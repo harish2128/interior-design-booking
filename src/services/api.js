@@ -44,24 +44,8 @@ function setStorage(key, value) {
   }
 }
 
-// Initial demo bookings if none exist
-const INITIAL_BOOKINGS = [
-  {
-    id: "b_demo_1",
-    bookingId: "b_demo_1",
-    userId: "user_demo",
-    userName: "Alex Johnson",
-    userEmail: "alex@example.com",
-    companyId: "c1",
-    companyName: "Livspace",
-    service: "Full Home Interior",
-    date: "2026-09-15",
-    time: "10:30 AM",
-    status: "Confirmed",
-    notes: "Living room & kitchen modern makeover",
-    createdAt: new Date().toISOString()
-  }
-];
+// Initial demo bookings (empty on fresh reset)
+const INITIAL_BOOKINGS = [];
 
 // ====================================================
 // USERS API

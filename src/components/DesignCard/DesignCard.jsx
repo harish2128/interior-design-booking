@@ -5,7 +5,7 @@ import { useWishlist } from '../../hooks/useWishlist';
 import './DesignCard.css';
 
 function DesignCard({ design }) {
-  const { id, title, category, style, image, fallbackImage } = design;
+  const { id, title, category, style, image, fallbackImage, designer, roomSize, duration } = design;
   const { isInWishlist, toggleWishlist } = useWishlist();
   const isSaved = isInWishlist(id);
   const [imgSrc, setImgSrc] = useState(image);
@@ -46,6 +46,19 @@ function DesignCard({ design }) {
           </span>
         </div>
 
+        {/* Room Size Pill on Bottom Right of Image */}
+        {roomSize && (
+          <div className="design-size-badge-wrap position-absolute bottom-0 start-0 m-3">
+            <span className="design-size-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="me-1">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="9" y1="3" x2="9" y2="21"/>
+              </svg>
+              {roomSize}
+            </span>
+          </div>
+        )}
+
         {/* Wishlist Heart Action Button */}
         <button
           type="button"
@@ -75,7 +88,7 @@ function DesignCard({ design }) {
 
       {/* Content Area */}
       <div className="design-card-body p-4 d-flex flex-column flex-grow-1">
-        {/* Style Sub-tag */}
+        {/* Style Sub-tag and Saved Indicator */}
         <div className="d-flex align-items-center justify-content-between mb-2">
           <span className="design-style-label text-uppercase text-muted fs-7 letter-spacing-wide">
             {style}
@@ -88,11 +101,28 @@ function DesignCard({ design }) {
         </div>
 
         {/* Design Title */}
-        <h3 className="design-card-title text-serif h5 fw-bold text-main mb-3">
+        <h3 className="design-card-title text-serif h5 fw-bold text-main mb-2">
           <Link to={`/designs/${id}`} className="title-link">
             {title}
           </Link>
         </h3>
+
+        {/* Designer / Meta Info */}
+        {(designer || duration) && (
+          <div className="design-meta-sub d-flex align-items-center gap-2 mb-3 text-muted fs-8">
+            {designer && (
+              <span className="designer-name d-inline-flex align-items-center">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="me-1">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                {designer}
+              </span>
+            )}
+            {designer && duration && <span className="meta-divider">&bull;</span>}
+            {duration && <span>{duration} Build</span>}
+          </div>
+        )}
 
         {/* Card Footer Actions */}
         <div className="design-card-footer mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
@@ -135,7 +165,10 @@ DesignCard.propTypes = {
     category: PropTypes.string.isRequired,
     style: PropTypes.string.isRequired,
     image: PropTypes.string.isRequired,
-    fallbackImage: PropTypes.string
+    fallbackImage: PropTypes.string,
+    designer: PropTypes.string,
+    roomSize: PropTypes.string,
+    duration: PropTypes.string
   }).isRequired
 };
 

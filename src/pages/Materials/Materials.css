@@ -1,114 +1,315 @@
 /* ============================================================
-   Materials Overview Page
+   Materials Overview Page - Modern Luxury Architecture Redesign
    ============================================================ */
 
-.materials-hero {
-  padding: 3.5rem 0 3rem;
-}
-
-/* Stats */
-.stat-big-num {
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.stat-big-label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Category Card */
-.mat-cat-card {
-  background: var(--bg-primary);
-  border: 1px solid rgba(181, 138, 85, 0.1);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: var(--transition-smooth);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.mat-cat-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-  border-color: rgba(181, 138, 85, 0.25);
-}
-
-/* Image */
-.mat-cat-image-wrap {
-  height: 220px;
+/* ── 1. Hero Section with Interior Background ──────────────── */
+.materials-hero-section {
   position: relative;
+  min-height: 560px;
+  padding: 4.5rem 0 4rem;
+  display: flex;
+  align-items: center;
 }
 
-.mat-cat-img {
+.materials-hero-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.materials-hero-bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  object-position: center;
+  filter: brightness(1.02) contrast(1.08) saturate(1.05);
+  transform: scale(1.01);
+  transition: transform 1.2s ease;
 }
 
-.mat-cat-card:hover .mat-cat-img {
-  transform: scale(1.07);
+.materials-hero-section:hover .materials-hero-bg-img {
+  transform: scale(1.03);
 }
 
-.mat-cat-overlay {
+/* Crystal-clear transparent overlay so kitchen and architectural finishes are 100% visible */
+.materials-hero-bg-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(18,18,18,0.5) 0%, transparent 60%);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.20) 0%,
+    rgba(14, 15, 18, 0.30) 45%,
+    rgba(14, 15, 18, 0.46) 100%
+  );
+  pointer-events: none;
 }
 
-.mat-cat-icon-float {
+/* Luxury Glassmorphism Container */
+.materials-hero-glass-card {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 3.2rem 2.8rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(243, 194, 120, 0.15);
+  transition: all 0.4s ease;
+}
+
+.materials-hero-glass-card:hover {
+  border-color: rgba(243, 194, 120, 0.4);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 35px rgba(243, 194, 120, 0.12);
+}
+
+.materials-eyebrow-badge {
+  color: #f3c278;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.materials-hero-title {
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+}
+
+.materials-hero-lead {
+  color: #eae7df;
+  font-size: 1.05rem;
+  max-width: 620px;
+  line-height: 1.65;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.mat-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(18, 18, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mat-quick-link:hover {
+  background: rgba(243, 194, 120, 0.2);
+  border-color: #f3c278;
+  color: #f3c278;
+  transform: translateY(-2px);
+}
+
+/* Stats Pills */
+.materials-stats-bar {
+  display: flex;
+}
+
+.stat-glass-pill {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.stat-glass-num {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #f3c278;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.stat-glass-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #eae7df;
+  font-weight: 600;
+}
+
+/* ── 2. Three Pillar Category Cards ─────────────────────────── */
+.material-pillar-card {
+  background: #ffffff;
+  border: 1px solid rgba(181, 138, 85, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.material-pillar-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(181, 138, 85, 0.16);
+  border-color: rgba(181, 138, 85, 0.55);
+}
+
+/* Media Wrap */
+.mat-card-media-wrap {
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mat-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.material-pillar-card:hover .mat-card-img {
+  transform: scale(1.08);
+}
+
+.mat-card-overlay {
   position: absolute;
-  bottom: 1rem;
-  right: 1rem;
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.9);
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.15) 0%,
+    rgba(14, 15, 18, 0.45) 100%
+  );
+}
+
+.mat-card-count-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(18, 18, 22, 0.82);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f3c278;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(243, 194, 120, 0.3);
+}
+
+.mat-card-icon-emblem {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--cat-accent, var(--color-accent));
-  border: 1px solid rgba(255,255,255,0.6);
-  transition: var(--transition-smooth);
+  color: var(--cat-accent, var(--color-accent, #b58a55));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: all 0.35s ease;
 }
 
-.mat-cat-card:hover .mat-cat-icon-float {
-  background: var(--cat-accent, var(--color-accent));
-  color: #fff;
+.material-pillar-card:hover .mat-card-icon-emblem {
+  background: var(--cat-accent, var(--color-accent, #b58a55));
+  color: #ffffff;
+  transform: scale(1.08);
 }
 
 /* Body */
-.mat-cat-body {
-  padding: 1.5rem;
+.mat-card-body {
+  padding: 26px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--cat-bg, rgba(181, 138, 85, 0.04));
+  background: var(--cat-bg, rgba(181, 138, 85, 0.03));
 }
 
-.mat-cat-count {
-  font-size: 0.72rem;
+.mat-card-desc {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.btn-material-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-accent, #b58a55);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  background: rgba(181, 138, 85, 0.12);
-  color: var(--color-accent);
-  padding: 3px 10px;
-  border-radius: 20px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(181, 138, 85, 0.3);
+  transition: all 0.3s ease;
 }
 
-.mat-cat-desc {
-  font-size: 0.85rem;
-  line-height: 1.65;
-  flex: 1;
+.btn-material-explore:hover {
+  background: #a07844;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(181, 138, 85, 0.45);
 }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .materials-hero-section {
+    padding: 3.5rem 0 2.5rem;
+    min-height: auto;
+  }
+}
+
+/* ── 4. Bottom Luxury CTA with Clear Background Image ─────────── */
+.materials-cta-section {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem 0;
+  border-top: 1px solid rgba(181, 138, 85, 0.25);
+}
+
+.materials-cta-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.materials-cta-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.02) contrast(1.08) saturate(1.05);
+}
+
+.materials-cta-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 15, 18, 0.32) 0%,
+    rgba(14, 15, 18, 0.45) 50%,
+    rgba(14, 15, 18, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
